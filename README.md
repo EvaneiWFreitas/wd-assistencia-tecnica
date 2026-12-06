@@ -1,90 +1,391 @@
-# W&D — ERP Assistência Técnica
+# 🛠️ W&D — Sistema ERP de Assistência Técnica
 
-Sistema de gestão completo para assistências técnicas de TV e eletrônicos (e similares), construído em **PHP 8.2+ / MySQL (MariaDB) / Bootstrap 5**, com arquitetura MVC leve, PDO com *prepared statements*, controle de permissões, licenciamento com bloqueio real no backend, auditoria e backup.
+**W&D Assistência Técnica** é um sistema ERP desenvolvido para administrar e controlar todos os processos de uma empresa especializada em manutenção de televisores LED, LCD e equipamentos eletrônicos em geral.
 
-## Recursos
+O sistema foi desenvolvido para proporcionar mais organização, produtividade, segurança e eficiência na gestão de assistências técnicas, reunindo em uma única plataforma o gerenciamento de clientes, equipamentos, ordens de serviço, orçamentos, estoque, técnicos e financeiro.
 
-- **Ordens de Serviço (OS)**: abertura, diagnóstico, peças e serviços, cálculo automático de totais, histórico de status, impressão (A4 e térmica), geração de garantia e conta a receber na entrega.
-- **Clientes / Equipamentos**: cadastro completo, upload de fotos, busca por documento/telefone.
-- **Banco de defeitos**: categorias, descrições e soluções técnicas reutilizáveis.
-- **Orçamentos**: gerados a partir de uma OS, com aprovação/recusa que atualiza o status da OS, impressão/PDF.
-- **Estoque**: peças, fornecedores, movimentações (entrada/saída/ajuste), alerta de estoque mínimo, baixa automática ao usar peça em OS e devolução ao remover.
-- **Técnicos**: cadastro, situação, comissão e indicadores de produtividade.
-- **Financeiro**: contas a receber e a pagar, baixas (parciais/totais), caixa (abertura, movimentações, fechamento e conferência).
-- **Garantias**: criação automática, vencimento e controle de status.
-- **Relatórios**: OS, financeiro, estoque, clientes, técnicos, garantias e orçamentos, com exportação CSV.
-- **Usuários e permissões**: 7 perfis pré-configurados, permissões por módulo (`acessar`/`gerenciar`) e permissões adicionais por usuário.
-- **Licenciamento**: tipos de licença, renovação, bloqueio/desbloqueio e bloqueio efetivo das rotas no servidor.
-- **Configurações** da empresa, numeração de OS, termos, aparência, e-mail e logo.
-- **Auditoria** de ações e **backup/restauração** do banco via `mysqldump`/`mysql`.
-- **Consulta pública** de OS (acompanhamento pelo cliente) sem login.
+O projeto utiliza tecnologias modernas de desenvolvimento web, com interface responsiva, arquitetura MVC e banco de dados MySQL.
 
-## Requisitos
+---
 
-- PHP **8.2+** com extensões `pdo_mysql`, `mbstring`, `fileinfo`, `json`.
+## 📌 Índice
+
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Principais Funcionalidades](#-principais-funcionalidades)
+- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Módulos do Sistema](#-módulos-do-sistema)
+- [Sistema de Licenciamento](#-sistema-de-licenciamento)
+- [Segurança](#-segurança)
+- [Requisitos do Sistema](#-requisitos-do-sistema)
+- [Instalação](#-instalação)
+- [Estrutura do Projeto](#-estrutura-do-projeto)
+- [Backup e Restauração](#-backup-e-restauração)
+- [Consulta de Ordem de Serviço](#-consulta-de-ordem-de-serviço)
+- [Desenvolvedor](#-desenvolvedor)
+
+---
+
+## 🎯 Sobre o Projeto
+
+O W&D Assistência Técnica foi idealizado para informatizar e profissionalizar a administração de empresas de assistência técnica.
+
+Seu objetivo é facilitar o acompanhamento de cada equipamento recebido, desde a entrada na empresa até a conclusão do reparo e entrega ao cliente.
+
+Com o sistema, é possível controlar todas as etapas do atendimento, registrar diagnósticos técnicos, elaborar orçamentos, administrar peças utilizadas e acompanhar os resultados financeiros.
+
+## 🚀 Principais Funcionalidades
+
+### 📊 Dashboard Administrativo
+- Painel de controle com indicadores.
+- Resumo das ordens de serviço.
+- Acompanhamento dos serviços em andamento.
+- Indicadores financeiros e operacionais.
+
+### 👥 Cadastro de Clientes
+- Cadastro completo de pessoas físicas e jurídicas.
+- CPF/CNPJ, telefone, endereço e e-mail.
+- Histórico de atendimentos.
+- Pesquisa rápida de clientes.
+
+### 📺 Cadastro de Equipamentos
+- Cadastro de televisores LED e LCD.
+- Marca, modelo e número de série.
+- Registro de acessórios recebidos.
+- Descrição do defeito informado.
+- Fotografias dos equipamentos.
+
+### 🔧 Ordens de Serviço (OS)
+- Abertura e gerenciamento de ordens de serviço.
+- Identificação do cliente e equipamento.
+- Registro de defeitos relatados.
+- Diagnóstico técnico.
+- Serviços executados.
+- Peças utilizadas.
+- Cálculo automático dos valores.
+- Histórico de alterações de status.
+- Impressão em formato A4 e térmico.
+- Geração de garantia.
+- Controle de entrega e recebimento.
+
+### 📝 Orçamentos
+- Elaboração de orçamentos.
+- Aprovação ou recusa pelo cliente.
+- Integração com ordens de serviço.
+- Impressão e geração de PDF.
+
+### 📦 Controle de Estoque
+- Cadastro de peças e componentes eletrônicos.
+- Cadastro de fornecedores.
+- Controle de entradas e saídas.
+- Ajustes de estoque.
+- Alerta de estoque mínimo.
+- Baixa automática de peças utilizadas nas OS.
+
+### 👨‍🔧 Gestão de Técnicos
+- Cadastro de técnicos.
+- Controle de situação.
+- Comissão por serviços.
+- Indicadores de produtividade.
+
+### 💰 Gestão Financeira
+- Contas a pagar.
+- Contas a receber.
+- Controle de pagamentos parciais e totais.
+- Abertura e fechamento de caixa.
+- Movimentações financeiras.
+- Conferência de caixa.
+
+### 🛡️ Controle de Garantias
+- Geração de garantias.
+- Controle de vencimentos.
+- Acompanhamento de situações.
+- Histórico de garantias.
+
+### 📈 Relatórios Gerenciais
+- Relatórios de ordens de serviço.
+- Relatórios financeiros.
+- Relatórios de estoque.
+- Relatórios de clientes.
+- Relatórios de técnicos.
+- Relatórios de garantias.
+- Exportação de dados em CSV.
+
+### 🔐 Usuários e Permissões
+- Gerenciamento de usuários.
+- Sete perfis de acesso pré-configurados.
+- Controle de permissões por módulo.
+- Permissões individuais adicionais.
+
+### ⚙️ Configurações do Sistema
+- Cadastro dos dados da empresa.
+- Configuração da numeração das OS.
+- Personalização da aparência.
+- Configuração de logotipo.
+- Configuração de e-mail.
+- Termos e condições de atendimento.
+
+### 📋 Auditoria
+- Registro de ações importantes.
+- Histórico de operações.
+- Monitoramento de atividades administrativas.
+
+---
+
+## 🔑 Sistema de Licenciamento
+
+O sistema possui módulo próprio de gerenciamento de licenças, permitindo controlar a utilização do software.
+
+Recursos disponíveis:
+
+- Licença demonstrativa.
+- Licenças por período determinado.
+- Controle de vencimento.
+- Renovação de licenças.
+- Bloqueio e desbloqueio.
+- Licenças com utilização ilimitada.
+- Verificação da licença no backend.
+
+**Importante:** o bloqueio é realizado no servidor, protegendo as rotas e funcionalidades do sistema.
+
+---
+
+## 💻 Tecnologias Utilizadas
+
+| Tecnologia | Finalidade |
+|---|---|
+| PHP 8.2+ | Desenvolvimento backend |
+| MySQL / MariaDB | Banco de dados |
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização |
+| Bootstrap 5 | Interface responsiva |
+| JavaScript | Interatividade |
+| jQuery | Manipulação de elementos |
+| DataTables | Tabelas e pesquisas |
+| Chart.js | Gráficos e indicadores |
+| Font Awesome | Ícones |
+| PDO | Comunicação com banco de dados |
+| Apache | Servidor web |
+
+### Arquitetura
+
+O projeto utiliza uma arquitetura MVC leve (Model-View-Controller), com separação de responsabilidades entre:
+
+- Models: comunicação e manipulação dos dados.
+- Views: apresentação das interfaces.
+- Controllers: regras de negócio e processamento das requisições.
+
+---
+
+## 🔒 Segurança
+
+O sistema implementa mecanismos de segurança, incluindo:
+
+- PDO com Prepared Statements.
+- Proteção CSRF nos formulários POST.
+- Senhas criptografadas com `password_hash()`.
+- Proteção contra XSS com escape de saída.
+- Controle de sessões.
+- Cookies HttpOnly e SameSite.
+- Regeneração de sessão após autenticação.
+- Bloqueio temporário após tentativas inválidas de login.
+- Proteção de diretórios internos através do `.htaccess`.
+- Verificação de licenciamento no backend.
+- Auditoria de operações sensíveis.
+
+---
+
+## ⚙️ Requisitos do Sistema
+
+Para executar o projeto localmente, é necessário:
+
+- Windows 10 ou Windows 11.
+- XAMPP.
+- PHP 8.2 ou superior.
 - MySQL 8 ou MariaDB 10.x.
-- Apache com `mod_rewrite` (XAMPP já atende) ou servidor equivalente.
-- Para Backup: `mysqldump` e `mysql` (por padrão `C:/xampp/mysql/bin/...`).
+- Apache com mod_rewrite habilitado.
+- Extensões PHP:
+  - pdo_mysql
+  - mbstring
+  - fileinfo
+  - json
 
-## Instalação (XAMPP)
+Para utilização do módulo de backup, também são necessários os executáveis `mysqldump` e `mysql`.
 
-1. Copie o projeto para `C:\xampp\htdocs\wd-assistencia-tecnica`.
-2. Certifique-se de que **Apache** e **MySQL** estão iniciados no painel do XAMPP.
-3. Acesse `http://localhost/wd-assistencia-tecnica/`.
-4. O sistema redireciona automaticamente para o **instalador** (`/install/`).
-5. Informe os dados do banco (por padrão `root` sem senha), o nome da empresa e o usuário **Super Administrador**.
-6. Ao concluir, por segurança **exclua ou renomeie a pasta `install/`**.
-7. Faça login com o e-mail e senha do administrador criado.
+---
 
-O instalador:
-- cria o banco (`CREATE DATABASE IF NOT EXISTS`),
-- importa `database/install.sql` (estrutura + dados iniciais),
-- cria o usuário administrador (senha com `password_hash`),
-- gera o arquivo `.env`,
-- cria diretórios de armazenamento e o marcador `storage/installed.lock`.
+## 📥 Instalação
 
-> Se preferir instalar manualmente: crie o banco, importe `database/install.sql`, copie `.env.example` para `.env` ajustando as credenciais, crie um usuário admin com senha hasheada e crie o arquivo `storage/installed.lock`.
+### 1. Baixar o projeto
 
-## Estrutura
+Clone o repositório:
 
-```
-index.php              Front controller
-bootstrap.php          Bootstrap (config, autoload, sessão)
-config/config.php      Configuração e carregamento do .env
-routes/web.php         Tabela de rotas + middlewares
-app/
-  Core/                Database, Router, Controller, Model, Auth, License, Csrf, Flash, Audit, View, Upload
-  Helpers/functions.php Funções globais
-  Controllers/         Controladores por módulo
-  Views/               Views e layouts (app, auth, print)
-database/install.sql   Schema completo + seeds
-public/assets/         CSS e JS
-storage/               logs, backups, installed.lock
-install/index.php      Instalador (wizard)
+```bash
+git clone https://github.com/EvaneiWFreitas/wd-assistencia-tecnica.git
 ```
 
-## Segurança
+### 2. Copiar para o XAMPP
 
-- PDO com *prepared statements* em todas as consultas.
-- Tokens CSRF em todos os formulários POST.
-- Hash de senha com `password_hash` (bcrypt/argon).
-- Escape de saída com `e()` (anti-XSS).
-- Sessões com cookies `HttpOnly` e `SameSite=Lax`, regeneração no login e timeout por inatividade.
-- Bloqueio temporário após tentativas de login inválidas.
-- `.htaccess` bloqueia acesso direto a `app/`, `config/`, `database/`, `routes/`, `storage/` e `vendor/`.
-- Licença verificada no backend (não apenas visual).
-- Auditoria de ações sensíveis.
+Coloque a pasta do projeto dentro de:
 
-## Backup
+```text
+C:\xampp\htdocs\wd-assistencia-tecnica
+```
 
-Acesse **Configurações → Backup**. O caminho dos binários do MySQL pode ser ajustado no `.env` (`MYSQLDUMP_PATH` e `MYSQL_PATH`). Os arquivos são gravados em `storage/backups`.
+### 3. Iniciar o servidor
 
-## Consulta pública
+Abra o painel do XAMPP e inicie:
 
-O cliente pode acompanhar a OS em `http://localhost/wd-assistencia-tecnica/consulta` informando o número da OS (e, opcionalmente, o CPF/CNPJ).
+- Apache
+- MySQL
 
-## Observações
+### 4. Acessar o instalador
 
-- Os assets de front-end (Bootstrap, Font Awesome, DataTables, Chart.js, jQuery) são carregados por CDN; é necessário acesso à internet no navegador do usuário.
-- O instalador cria uma licença de demonstração de 30 dias. Gerencie-a em **Licença**.
-# wd-assistencia-tecnica
+Abra o navegador e acesse:
+
+```text
+http://localhost/wd-assistencia-tecnica/
+```
+
+O sistema deverá redirecionar automaticamente para o instalador.
+
+### 5. Configurar o sistema
+
+Durante a instalação, informe:
+
+- Host do banco de dados.
+- Nome do banco de dados.
+- Usuário do MySQL.
+- Senha do MySQL.
+- Nome da empresa.
+- Dados do Super Administrador.
+
+O instalador realizará automaticamente:
+
+- Criação do banco de dados.
+- Importação da estrutura SQL.
+- Criação do usuário administrador.
+- Geração do arquivo `.env`.
+- Criação dos diretórios necessários.
+- Registro da instalação.
+
+### 6. Finalizar a instalação
+
+Após concluir o processo:
+
+1. Exclua ou renomeie a pasta `install/`.
+2. Acesse a tela de login.
+3. Entre utilizando as credenciais cadastradas durante a instalação.
+
+**Atenção:** nunca mantenha o instalador acessível em um ambiente de produção.
+
+---
+
+## 📁 Estrutura do Projeto
+
+```text
+wd-assistencia-tecnica/
+│
+├── app/
+│   ├── Core/
+│   ├── Controllers/
+│   ├── Models/
+│   ├── Views/
+│   └── Helpers/
+│
+├── config/
+│   └── config.php
+│
+├── database/
+│   └── install.sql
+│
+├── install/
+│   └── index.php
+│
+├── public/
+│   └── assets/
+│       ├── css/
+│       ├── js/
+│       └── images/
+│
+├── routes/
+│   └── web.php
+│
+├── storage/
+│   ├── logs/
+│   ├── backups/
+│   └── installed.lock
+│
+├── .env.example
+├── .htaccess
+├── bootstrap.php
+├── composer.json
+├── index.php
+└── README.md
+```
+
+---
+
+## 💾 Backup e Restauração
+
+O sistema possui módulo de backup para auxiliar na proteção dos dados.
+
+Acesse:
+
+**Configurações → Backup**
+
+Os arquivos são armazenados em:
+
+```text
+storage/backups/
+```
+
+Os caminhos dos executáveis MySQL podem ser configurados no arquivo `.env`:
+
+```env
+MYSQLDUMP_PATH=
+MYSQL_PATH=
+```
+
+Recomenda-se realizar backups periódicos e manter cópias em locais externos ao servidor.
+
+---
+
+## 🌐 Consulta de Ordem de Serviço
+
+O sistema disponibiliza uma área de consulta pública para que os clientes acompanhem suas ordens de serviço sem precisar acessar o painel administrativo.
+
+Endereço local:
+
+```text
+http://localhost/wd-assistencia-tecnica/consulta
+```
+
+A consulta utiliza o número da OS e, opcionalmente, o CPF/CNPJ do cliente.
+
+---
+
+## 👨‍💻 Desenvolvedor
+
+**William Nascimento — Dev. Evanei Freitas**
+
+Desenvolvedor de Software | Engenharia de Software
+
+Projeto desenvolvido para gestão profissional de assistência técnica especializada em televisores e equipamentos eletrônicos.
+
+**GitHub:**  
+https://github.com/EvaneiWFreitas
+
+**Repositório do Projeto:**  
+https://github.com/EvaneiWFreitas/wd-assistencia-tecnica
+
+---
+
+## 📌 Considerações Finais
+
+O W&D Assistência Técnica tem como propósito oferecer uma ferramenta completa para modernizar a administração de assistências técnicas, proporcionando controle operacional, organização financeira, segurança das informações e qualidade no atendimento aos clientes.
+
+**W&D Assistência Técnica — Tecnologia, Organização e Qualidade em Serviços Eletrônicos.**
+
+---
+
+© 2026 W&D Assistência Técnica. Todos os direitos reservados.
