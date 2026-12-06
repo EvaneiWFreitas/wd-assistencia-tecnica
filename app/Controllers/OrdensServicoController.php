@@ -16,6 +16,7 @@ class OrdensServicoController extends Controller
         $ate = $_GET['ate'] ?? '';
 
 $sql = 'SELECT 
+    o.id,
     o.numero, 
     c.nome AS cliente_nome, 
     e.codigo AS equipamento_codigo, 

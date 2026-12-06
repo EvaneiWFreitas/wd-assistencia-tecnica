@@ -33,8 +33,8 @@
                         <td class="small"><?= format_date($g['data_entrega']) ?></td>
                         <td class="small"><?= format_date($g['data_vencimento']) ?><?= $vencida ? ' <span class="badge bg-danger">vencida</span>' : '' ?></td>
                         <td><span class="badge bg-<?= $cor ?>"><?= e(ucfirst($g['status'])) ?></span></td>
-                        <td class="text-end">
-                            <div class="dropdown">
+                        <td class="text-end text-nowrap">
+                            <div class="dropdown d-inline-block">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Alterar</button>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <?php foreach (['ativa','acionada','cancelada','expirada'] as $s): ?>
@@ -47,6 +47,10 @@
                                     <?php endforeach; ?>
                                 </ul>
                             </div>
+                            <form method="POST" action="<?= url('garantias/excluir/' . $g['id']) ?>" class="d-inline" data-confirm="Excluir a garantia da OS <?= e($g['numero_os']) ?>?">
+                                <?= csrf_field() ?>
+                                <button class="btn btn-sm btn-outline-danger" title="Excluir"><i class="fas fa-trash"></i></button>
+                            </form>
                         </td>
                     </tr>
                 <?php endforeach; ?>

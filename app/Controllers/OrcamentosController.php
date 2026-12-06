@@ -12,6 +12,8 @@ class OrcamentosController extends Controller
     {
 $orcamentos = Database::select(
     'SELECT 
+        o.id,
+        o.os_id,
         o.numero, 
         c.nome AS cliente_nome, 
         os.numero AS os_numero, 

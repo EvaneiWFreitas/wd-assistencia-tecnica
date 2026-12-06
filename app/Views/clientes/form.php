@@ -1,20 +1,16 @@
 <?php
-$val = fn($k, $d = '') => old($k, $cliente[$k] ?? $d);
 $estados = ['AC'=>'Acre','AL'=>'Alagoas','AP'=>'Amapá','AM'=>'Amazonas','BA'=>'Bahia','CE'=>'Ceará','DF'=>'Distrito Federal','ES'=>'Espírito Santo','GO'=>'Goiás','MA'=>'Maranhão','MT'=>'Mato Grosso','MS'=>'Mato Grosso do Sul','MG'=>'Minas Gerais','PA'=>'Pará','PB'=>'Paraíba','PR'=>'Paraná','PE'=>'Pernambuco','PI'=>'Piauí','RJ'=>'Rio de Janeiro','RN'=>'Rio Grande do Norte','RS'=>'Rio Grande do Sul','RO'=>'Rondônia','RR'=>'Roraima','SC'=>'Santa Catarina','SP'=>'São Paulo','SE'=>'Sergipe','TO'=>'Tocantins'];
-$isPJ = $val('tipo', 'PF') === 'PJ';
+$val = fn($k, $d = '') => old($k, $cliente[$k] ?? $d);
+$tipoAtual = old('tipo', $cliente['tipo'] ?? 'PF');
 ?>
 <div class="card">
-    <div class="card-header"><i class="fas fa-user-pen me-2 text-primary"></i><?= $cliente ? 'Editar cliente' : 'Novo cliente' ?></div>
+    <div class="card-header"><i class="fas fa-user me-2 text-primary"></i><?= $cliente ? 'Editar cliente' : 'Novo cliente' ?></div>
     <div class="card-body">
         <?php if (!empty($errors)): ?>
-            <div class="alert alert-danger">
-                <ul class="mb-0 small">
-                    <?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?>
-                </ul>
-            </div>
+            <div class="alert alert-danger"><ul class="mb-0 small"><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
         <?php endif; ?>
 
-        <form method="POST" action="<?= url('clientes/salvar') ?>">
+        <form method="POST" action="<?= url('clientes/salvar') ?>" enctype="multipart/form-data">
             <?= csrf_field() ?>
             <input type="hidden" name="id" value="<?= (int) ($cliente['id'] ?? 0) ?>">
 
@@ -23,30 +19,32 @@ $isPJ = $val('tipo', 'PF') === 'PJ';
                     <label class="form-label">Código</label>
                     <input type="text" name="codigo" class="form-control" value="<?= e($val('codigo', $nextCodigo)) ?>" readonly>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-5">
                     <label class="form-label d-block">Tipo</label>
-                    <div class="btn-group w-100" role="group">
-                        <input type="radio" class="btn-check" name="tipo" id="tipoPF" value="PF" <?= $isPJ ? '' : 'checked' ?>>
-                        <label class="btn btn-outline-primary" for="tipoPF">Pessoa Física</label>
-                        <input type="radio" class="btn-check" name="tipo" id="tipoPJ" value="PJ" <?= $isPJ ? 'checked' : '' ?>>
-                        <label class="btn btn-outline-primary" for="tipoPJ">Pessoa Jurídica</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="tipo" id="tipoPF" value="PF" <?= $tipoAtual === 'PJ' ? '' : 'checked' ?>>
+                        <label class="form-check-label" for="tipoPF">Pessoa Física</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="tipo" id="tipoPJ" value="PJ" <?= $tipoAtual === 'PJ' ? 'checked' : '' ?>>
+                        <label class="form-check-label" for="tipoPJ">Pessoa Jurídica</label>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label required">Nome / Razão Social</label>
+                <div class="col-md-4">
+                    <label class="form-label required">Nome / Razão social</label>
                     <input type="text" name="nome" class="form-control" value="<?= e($val('nome')) ?>" required>
                 </div>
 
                 <div class="col-md-4">
-                    <label class="form-label required">CPF / CNPJ</label>
+                    <label class="form-label required">CPF/CNPJ</label>
                     <input type="text" name="cpf_cnpj" class="form-control" value="<?= e($val('cpf_cnpj')) ?>" data-mask="cpf" required>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">RG / Inscrição Estadual</label>
+                    <label class="form-label">RG / Inscrição estadual</label>
                     <input type="text" name="rg_ie" class="form-control" value="<?= e($val('rg_ie')) ?>">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Data de Nascimento</label>
+                    <label class="form-label">Data de nascimento</label>
                     <input type="date" name="data_nascimento" class="form-control" value="<?= e($val('data_nascimento')) ?>">
                 </div>
 
@@ -92,10 +90,21 @@ $isPJ = $val('tipo', 'PF') === 'PJ';
                     <label class="form-label">UF</label>
                     <select name="estado" class="form-select">
                         <option value="">--</option>
-                        <?php foreach ($estados as $uf => $nome): ?>
+                        <?php foreach ($estados as $uf => $nomeUf): ?>
                             <option value="<?= $uf ?>" <?= $val('estado') === $uf ? 'selected' : '' ?>><?= $uf ?></option>
                         <?php endforeach; ?>
                     </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Foto do cliente</label>
+                    <input type="file" name="foto[]" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+                    <div class="form-text">JPG, PNG, WEBP ou GIF · até 5 MB por arquivo.</div>
+                    <?php if (!empty($cliente['foto'])): ?>
+                        <div class="mt-2">
+                            <a href="<?= url('public/' . $cliente['foto']) ?>" target="_blank"><img src="<?= url('public/' . $cliente['foto']) ?>" style="height:80px;border-radius:8px;object-fit:cover"></a>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="col-12">

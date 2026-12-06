@@ -20,6 +20,7 @@
                         <td class="small"><?= $u['ultimo_acesso'] ? format_datetime($u['ultimo_acesso']) : 'Nunca' ?></td>
                         <td><span class="badge bg-<?= $u['status'] ? 'success' : 'secondary' ?>"><?= $u['status'] ? 'Ativo' : 'Inativo' ?></span></td>
                         <td class="text-end text-nowrap">
+                            <a href="<?= url('usuarios/ver/' . $u['id']) ?>" class="btn btn-sm btn-outline-secondary" title="Ver"><i class="fas fa-eye"></i></a>
                             <a href="<?= url('usuarios/editar/' . $u['id']) ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-pen"></i></a>
                             <form method="POST" action="<?= url('usuarios/excluir/' . $u['id']) ?>" class="d-inline" data-confirm="Excluir este usuário?">
                                 <?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>

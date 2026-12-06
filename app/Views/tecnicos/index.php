@@ -18,6 +18,7 @@
                         <td class="text-center"><?= (int) $t['total_entregues'] ?></td>
                         <td class="text-end"><?= money($t['total_valor']) ?></td>
                         <td class="text-end text-nowrap">
+                            <a href="<?= url('tecnicos/ver/' . $t['id']) ?>" class="btn btn-sm btn-outline-secondary" title="Ver"><i class="fas fa-eye"></i></a>
                             <a href="<?= url('tecnicos/editar/' . $t['id']) ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-pen"></i></a>
                             <form method="POST" action="<?= url('tecnicos/excluir/' . $t['id']) ?>" class="d-inline" data-confirm="Excluir este técnico?">
                                 <?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>

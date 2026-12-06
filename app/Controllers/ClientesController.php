@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Core\Audit;
 use App\Core\Controller;
 use App\Core\Database;
+use App\Core\Upload;
 
 class ClientesController extends Controller
 {
@@ -91,7 +92,7 @@ class ClientesController extends Controller
             'tipo' => ($_POST['tipo'] ?? 'PF') === 'PJ' ? 'PJ' : 'PF',
             'cpf_cnpj' => trim($_POST['cpf_cnpj'] ?? ''),
             'rg_ie' => trim($_POST['rg_ie'] ?? ''),
-            'data_nascimento' => $_POST['data_nascimento'] ?: null,
+            'data_nascimento' => ($_POST['data_nascimento'] ?? '') ?: null,
             'telefone' => trim($_POST['telefone'] ?? ''),
             'whatsapp' => trim($_POST['whatsapp'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
@@ -105,6 +106,34 @@ class ClientesController extends Controller
             'observacoes' => trim($_POST['observacoes'] ?? ''),
         ];
         $codigo = trim($_POST['codigo'] ?? '');
+
+        // Upload de foto do cliente
+        if (!empty($_FILES['foto']['name'][0])) {
+            $count = count($_FILES['foto']['name']);
+            for ($i = 0; $i < $count; $i++) {
+                $file = [
+                    'name' => $_FILES['foto']['name'][$i],
+                    'type' => $_FILES['foto']['type'][$i],
+                    'tmp_name' => $_FILES['foto']['tmp_name'][$i],
+                    'error' => $_FILES['foto']['error'][$i],
+                    'size' => $_FILES['foto']['size'][$i],
+                ];
+try {
+                    $path = Upload::store($file, 'clientes');
+                    if ($path) {
+                        // Se já existir foto anterior, exclui
+                        $exist = $id ? Database::first('SELECT foto FROM clientes WHERE id = ?', [$id]) : null;
+                        if ($exist && $exist['foto']) {
+                            Upload::delete($exist['foto']);
+                        }
+                        // Para edição, associa a este cliente; para novo, será inserido depois
+                        $data['foto'] = $path;
+                    }
+                } catch (\Throwable $e) {
+                    $this->flashWarning('A foto "' . $file['name'] . '" não pôde ser enviada: ' . $e->getMessage());
+                }
+            }
+        }
 
         $errors = [];
         if ($data['nome'] === '') $errors[] = 'Informe o nome/razão social.';

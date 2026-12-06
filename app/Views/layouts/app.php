@@ -3,7 +3,8 @@ use App\Core\Flash;
 
 $user = $auth ?? null;
 $pageTitle = $pageTitle ?? 'Painel';
-$theme = setting('tema_padrao', 'light') === 'dark' ? 'dark' : 'light';
+$temaPadrao = (string) setting('tema_padrao', 'light');
+$theme = str_starts_with($temaPadrao, 'dark') ? 'dark' : 'light';
 $flash = Flash::all();
 $currentPath = \App\Core\Router::currentPath();
 $logo = setting('empresa_logo', '');
@@ -45,7 +46,7 @@ $menu = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="<?= e($theme) ?>">
+<html lang="pt-BR" data-bs-theme="<?= e($theme) ?>" data-wd-theme="<?= e($temaPadrao) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -99,7 +100,7 @@ $menu = [
                 <a class="btn btn-light" href="<?= url('consulta') ?>" target="_blank" title="Consulta pública de OS"><i class="fas fa-magnifying-glass"></i></a>
                 <div class="dropdown">
                     <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown">
-                        <span class="avatar-circle"><?= e(mb_strtoupper(mb_substr($user['nome'] ?? 'U', 0, 1))) ?></span>
+                        <span class="avatar-circle"><?php if (!empty($user['foto'])): ?><img src="<?= url('public/' . $user['foto']) ?>" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><?php else: ?><?= e(mb_strtoupper(mb_substr($user['nome'] ?? 'U', 0, 1))) ?><?php endif; ?></span>
                         <span class="d-none d-md-inline text-start" style="line-height:1.1">
                             <small class="d-block fw-semibold"><?= e($user['nome'] ?? 'Usuário') ?></small>
                             <small class="text-muted"><?= e($user['perfil_nome'] ?? '') ?></small>

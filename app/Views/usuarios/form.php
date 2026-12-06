@@ -3,7 +3,7 @@
     <div class="card-header"><i class="fas fa-user-gear me-2 text-primary"></i><?= $usuario ? 'Editar usuário' : 'Novo usuário' ?></div>
     <div class="card-body">
         <?php if (!empty($errors)): ?><div class="alert alert-danger"><ul class="mb-0 small"><?php foreach ($errors as $e): ?><li><?= e($e) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
-        <form method="POST" action="<?= url('usuarios/salvar') ?>">
+        <form method="POST" action="<?= url('usuarios/salvar') ?>" enctype="multipart/form-data">
             <?= csrf_field() ?>
             <input type="hidden" name="id" value="<?= (int) ($usuario['id'] ?? 0) ?>">
             <div class="row g-3">
@@ -25,6 +25,16 @@
                     </select>
                 </div>
                 <div class="col-md-6"><label class="form-label">Telefone</label><input type="text" name="telefone" class="form-control" value="<?= e($val('telefone')) ?>" data-mask="phone"></div>
+                <div class="col-md-6">
+                    <label class="form-label">Foto do usuário</label>
+                    <input type="file" name="foto" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                    <div class="form-text">JPG, PNG, WEBP ou GIF · até 5 MB.</div>
+                    <?php if (!empty($usuario['foto'])): ?>
+                        <div class="mt-2">
+                            <a href="<?= url('public/' . $usuario['foto']) ?>" target="_blank"><img src="<?= url('public/' . $usuario['foto']) ?>" style="height:80px;border-radius:8px;object-fit:cover"></a>
+                        </div>
+                    <?php endif; ?>
+                </div>
                 <div class="col-md-3">
                     <label class="form-label">Status</label>
                     <select name="status" class="form-select">

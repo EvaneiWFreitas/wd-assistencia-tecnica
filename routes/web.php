@@ -90,12 +90,14 @@ return [
     ['GET',  '/tecnicos',               'TecnicosController@index', ['auth', 'license', 'permission:tecnicos.acessar']],
     ['GET',  '/tecnicos/cadastro',      'TecnicosController@create', ['auth', 'license', 'permission:tecnicos.gerenciar']],
     ['GET',  '/tecnicos/editar/{id}',   'TecnicosController@edit', ['auth', 'license', 'permission:tecnicos.gerenciar']],
+    ['GET',  '/tecnicos/ver/{id}',      'TecnicosController@show', ['auth', 'license', 'permission:tecnicos.acessar']],
     ['POST', '/tecnicos/salvar',        'TecnicosController@save', ['auth', 'license', 'permission:tecnicos.gerenciar']],
     ['POST', '/tecnicos/excluir/{id}',  'TecnicosController@destroy', ['auth', 'license', 'permission:tecnicos.gerenciar']],
 
     // Garantias
     ['GET',  '/garantias',              'GarantiasController@index', ['auth', 'license', 'permission:garantias.acessar']],
     ['POST', '/garantias/status/{id}',  'GarantiasController@changeStatus', ['auth', 'license', 'permission:garantias.gerenciar']],
+    ['POST', '/garantias/excluir/{id}', 'GarantiasController@destroy', ['auth', 'license', 'permission:garantias.gerenciar']],
 
     // Financeiro
     ['GET',  '/financeiro',                    'FinanceiroController@index', ['auth', 'license', 'permission:financeiro.acessar']],
@@ -119,6 +121,7 @@ return [
     ['GET',  '/usuarios',               'UsuariosController@index', ['auth', 'license', 'permission:usuarios.acessar']],
     ['GET',  '/usuarios/cadastro',      'UsuariosController@create', ['auth', 'license', 'permission:usuarios.gerenciar']],
     ['GET',  '/usuarios/editar/{id}',   'UsuariosController@edit', ['auth', 'license', 'permission:usuarios.gerenciar']],
+    ['GET',  '/usuarios/ver/{id}',      'UsuariosController@show', ['auth', 'license', 'permission:usuarios.acessar']],
     ['POST', '/usuarios/salvar',        'UsuariosController@save', ['auth', 'license', 'permission:usuarios.gerenciar']],
     ['POST', '/usuarios/excluir/{id}',  'UsuariosController@destroy', ['auth', 'license', 'permission:usuarios.gerenciar']],
 

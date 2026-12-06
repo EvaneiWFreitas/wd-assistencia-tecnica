@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Core\Audit;
 use App\Core\Controller;
 use App\Core\Database;
+use App\Core\Upload;
 
 class UsuariosController extends Controller
 {
@@ -47,6 +48,33 @@ class UsuariosController extends Controller
         ]);
     }
 
+    public function show($id): void
+    {
+        $id = (int) $id;
+        $usuario = Database::first(
+            'SELECT u.*, p.nome AS perfil_nome, p.slug AS perfil_slug, t.nome AS tecnico_nome
+             FROM usuarios u JOIN perfis p ON p.id = u.perfil_id
+             LEFT JOIN tecnicos t ON t.id = u.tecnico_id WHERE u.id = ?',
+            [$id]
+        );
+        if (!$usuario) { $this->flashError('Usuário não encontrado.'); $this->redirect('usuarios'); }
+        $permissoesExtras = Database::select(
+            'SELECT p.chave, p.descricao, p.grupo FROM usuarios_permissoes up
+             JOIN permissoes p ON p.id = up.permissao_id WHERE up.usuario_id = ? ORDER BY p.grupo, p.chave',
+            [$id]
+        );
+        $logs = Database::select(
+            'SELECT * FROM logs_auditoria WHERE usuario_id = ? ORDER BY id DESC LIMIT 20',
+            [$id]
+        );
+        $this->view('usuarios/show', [
+            'pageTitle' => 'Usuário: ' . $usuario['nome'],
+            'usuario' => $usuario,
+            'permissoesExtras' => $permissoesExtras,
+            'logs' => $logs,
+        ]);
+    }
+
     public function save(): void
     {
         $this->verifyCsrf();
@@ -59,6 +87,21 @@ class UsuariosController extends Controller
         $telefone = trim($_POST['telefone'] ?? '');
         $status = (int) ($_POST['status'] ?? 1) === 0 ? 0 : 1;
         $perms = $_POST['permissoes'] ?? [];
+
+        $foto = null;
+        if (!empty($_FILES['foto']['name'])) {
+            try {
+                $foto = Upload::store($_FILES['foto'], 'usuarios');
+                if ($foto && $id) {
+                    $exist = Database::first('SELECT foto FROM usuarios WHERE id = ?', [$id]);
+                    if ($exist && $exist['foto']) {
+                        Upload::delete($exist['foto']);
+                    }
+                }
+            } catch (\Throwable $e) {
+                $this->flashWarning('A foto não pôde ser enviada: ' . $e->getMessage());
+            }
+        }
 
         $errors = [];
         if ($nome === '') $errors[] = 'Informe o nome.';
@@ -78,15 +121,19 @@ class UsuariosController extends Controller
             $sets = 'nome = ?, email = ?, perfil_id = ?, tecnico_id = ?, telefone = ?, status = ?';
             $params = [$nome, $email, $perfilId, $tecnicoId, $telefone, $status];
             if ($senha !== '') { $sets .= ', senha = ?'; $params[] = password_hash($senha, PASSWORD_DEFAULT); }
+            if ($foto) { $sets .= ', foto = ?'; $params[] = $foto; }
             $params[] = $id;
             Database::execute("UPDATE usuarios SET {$sets}, atualizado_em = NOW() WHERE id = ?", $params);
             $userId = $id;
             Audit::log('editar', 'usuarios', $id, 'Usuário atualizado: ' . $nome);
             $this->flashSuccess('Usuário atualizado.');
         } else {
+            $cols = 'nome, email, senha, perfil_id, tecnico_id, telefone, status';
+            $vals = [$nome, $email, password_hash($senha, PASSWORD_DEFAULT), $perfilId, $tecnicoId, $telefone, $status];
+            if ($foto) { $cols .= ', foto'; $vals[] = $foto; }
             $userId = Database::insert(
-                'INSERT INTO usuarios (nome, email, senha, perfil_id, tecnico_id, telefone, status) VALUES (?,?,?,?,?,?,?)',
-                [$nome, $email, password_hash($senha, PASSWORD_DEFAULT), $perfilId, $tecnicoId, $telefone, $status]
+                'INSERT INTO usuarios (' . $cols . ') VALUES (' . implode(',', array_fill(0, count($vals), '?')) . ')',
+                $vals
             );
             Audit::log('criar', 'usuarios', $userId, 'Usuário criado: ' . $nome);
             $this->flashSuccess('Usuário cadastrado.');
@@ -117,6 +164,9 @@ class UsuariosController extends Controller
             }
         }
         Database::execute('DELETE FROM usuarios WHERE id = ?', [$id]);
+        if ($user && $user['foto']) {
+            Upload::delete($user['foto']);
+        }
         Audit::log('excluir', 'usuarios', $id, 'Usuário excluído');
         $this->flashSuccess('Usuário excluído.');
         $this->redirect('usuarios');

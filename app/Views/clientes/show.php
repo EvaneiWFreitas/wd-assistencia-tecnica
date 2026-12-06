@@ -7,8 +7,17 @@
                 <a href="<?= url('clientes/editar/' . $cliente['id']) ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-pen"></i></a>
             </div>
             <div class="card-body">
-                <h5 class="mb-1"><?= e($cliente['nome']) ?></h5>
-                <div class="text-muted small mb-3"><?= e($cliente['codigo']) ?> · <?= $cliente['tipo'] === 'PJ' ? 'Pessoa Jurídica' : 'Pessoa Física' ?></div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <?php if (!empty($cliente['foto'])): ?>
+                        <a href="<?= url('public/' . $cliente['foto']) ?>" target="_blank"><img src="<?= url('public/' . $cliente['foto']) ?>" alt="Foto do cliente" class="rounded" style="height:72px;width:72px;object-fit:cover"></a>
+                    <?php else: ?>
+                        <span class="d-inline-flex align-items-center justify-content-center bg-secondary-subtle text-secondary rounded" style="height:72px;width:72px"><i class="fas fa-user fa-2x"></i></span>
+                    <?php endif; ?>
+                    <div>
+                        <h5 class="mb-1"><?= e($cliente['nome']) ?></h5>
+                        <div class="text-muted small"><?= e($cliente['codigo']) ?> · <?= $cliente['tipo'] === 'PJ' ? 'Pessoa Jurídica' : 'Pessoa Física' ?></div>
+                    </div>
+                </div>
                 <ul class="list-unstyled small mb-0">
                     <li class="mb-2"><i class="fas fa-id-badge me-2 text-muted"></i><?= e(format_document($cliente['cpf_cnpj'])) ?></li>
                     <?php if ($cliente['rg_ie']): ?><li class="mb-2"><i class="fas fa-hashtag me-2 text-muted"></i><?= e($cliente['rg_ie']) ?></li><?php endif; ?>

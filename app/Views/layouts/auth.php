@@ -2,10 +2,11 @@
 use App\Core\Flash;
 $flash = Flash::all();
 $empresa = setting('empresa_nome', 'W&D Assistência Técnica');
-$theme = setting('tema_padrao', 'light') === 'dark' ? 'dark' : 'light';
+$temaPadrao = (string) setting('tema_padrao', 'light');
+$theme = str_starts_with($temaPadrao, 'dark') ? 'dark' : 'light';
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="<?= e($theme) ?>">
+<html lang="pt-BR" data-bs-theme="<?= e($theme) ?>" data-wd-theme="<?= e($temaPadrao) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

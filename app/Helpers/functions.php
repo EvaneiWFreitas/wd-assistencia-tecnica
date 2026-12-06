@@ -259,6 +259,23 @@ if (!function_exists('status_os_info')) {
     }
 }
 
+if (!function_exists('tema_padrao_opcoes')) {
+    /** Temas disponíveis para o sistema (chave => rótulo). */
+    function tema_padrao_opcoes(): array
+    {
+        return [
+            'light'        => 'Claro (padrão)',
+            'dark'         => 'Escuro',
+            'light-green'  => 'Claro · Verde',
+            'dark-green'   => 'Escuro · Verde',
+            'light-purple' => 'Claro · Roxo',
+            'dark-purple'  => 'Escuro · Roxo',
+            'light-orange' => 'Claro · Laranja',
+            'dark-orange'  => 'Escuro · Laranja',
+        ];
+    }
+}
+
 if (!function_exists('setting')) {
     /** Lê uma configuração do sistema (tabela configuracoes) com cache. */
     function setting(string $chave, $default = null)

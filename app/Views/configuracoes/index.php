@@ -24,11 +24,18 @@ $logo = setting('empresa_logo', '');
                             <?php foreach ($itens as $cfg):
                                 if ($cfg['chave'] === 'empresa_logo') continue;
                                 $isLong = in_array($cfg['chave'], $longos, true);
+                                $isTema = $cfg['chave'] === 'tema_padrao';
                                 $label = ucwords(str_replace(['empresa_', '_'], ['', ' '], $cfg['chave']));
                             ?>
                                 <div class="col-md-<?= $isLong ? '12' : '6' ?>">
                                     <label class="form-label small text-muted"><?= e($label) ?></label>
-                                    <?php if ($isLong): ?>
+                                    <?php if ($isTema): ?>
+                                        <select name="config[<?= e($cfg['chave']) ?>]" class="form-select">
+                                            <?php foreach (tema_padrao_opcoes() as $temaKey => $temaLabel): ?>
+                                                <option value="<?= e($temaKey) ?>" <?= $cfg['valor'] === $temaKey ? 'selected' : '' ?>><?= e($temaLabel) ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    <?php elseif ($isLong): ?>
                                         <textarea name="config[<?= e($cfg['chave']) ?>]" class="form-control" rows="3"><?= e($cfg['valor']) ?></textarea>
                                     <?php else: ?>
                                         <input type="<?= str_contains($cfg['chave'], 'senha') || str_contains($cfg['chave'], 'pass') ? 'password' : 'text' ?>" name="config[<?= e($cfg['chave']) ?>]" class="form-control" value="<?= e($cfg['valor']) ?>">

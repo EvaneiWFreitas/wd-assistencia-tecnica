@@ -55,4 +55,19 @@ class GarantiasController extends Controller
         $this->flashSuccess('Garantia atualizada.');
         $this->redirect('garantias');
     }
+
+    public function destroy($id): void
+    {
+        $this->verifyCsrf();
+        $id = (int) $id;
+        $g = Database::first('SELECT * FROM garantias WHERE id = ?', [$id]);
+        if (!$g) {
+            $this->flashError('Garantia não encontrada.');
+            $this->redirect('garantias');
+        }
+        Database::execute('DELETE FROM garantias WHERE id = ?', [$id]);
+        Audit::log('excluir', 'garantias', $id, 'Garantia excluída (OS ' . $g['numero_os'] . ')');
+        $this->flashSuccess('Garantia excluída.');
+        $this->redirect('garantias');
+    }
 }

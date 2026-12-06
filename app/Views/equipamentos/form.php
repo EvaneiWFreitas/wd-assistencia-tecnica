@@ -104,17 +104,14 @@ $selectedCliente = (int) old('cliente_id', $equipamento['cliente_id'] ?? $client
 
                 <div class="col-12">
                     <label class="form-label">Fotografias do equipamento</label>
-                    <input type="file" name="fotos[]" class="form-control" accept="image/*" multiple>
+                    <input type="file" name="fotos[]" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
                     <div class="form-text">JPG, PNG, WEBP ou GIF · até 5 MB por arquivo.</div>
                     <?php if (!empty($fotos)): ?>
                         <div class="d-flex flex-wrap gap-2 mt-2">
                             <?php foreach ($fotos as $f): ?>
                                 <div class="position-relative">
                                     <a href="<?= url('public/' . $f['caminho']) ?>" target="_blank"><img src="<?= url('public/' . $f['caminho']) ?>" style="height:80px;border-radius:8px;object-fit:cover"></a>
-                                    <form method="POST" action="<?= url('equipamentos/foto/excluir/' . $f['id']) ?>" class="position-absolute top-0 end-0" data-confirm="Remover esta foto?">
-                                        <?= csrf_field() ?>
-                                        <button class="btn btn-sm btn-danger py-0 px-1" title="Remover"><i class="fas fa-times"></i></button>
-                                    </form>
+                                    <button type="submit" form="foto-del-<?= (int) $f['id'] ?>" class="btn btn-sm btn-danger py-0 px-1 position-absolute top-0 end-0" title="Remover"><i class="fas fa-times"></i></button>
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -129,3 +126,11 @@ $selectedCliente = (int) old('cliente_id', $equipamento['cliente_id'] ?? $client
         </form>
     </div>
 </div>
+
+<?php if (!empty($fotos)): ?>
+    <?php foreach ($fotos as $f): ?>
+        <form id="foto-del-<?= (int) $f['id'] ?>" method="POST" action="<?= url('equipamentos/foto/excluir/' . $f['id']) ?>" class="d-none" data-confirm="Remover esta foto?">
+            <?= csrf_field() ?>
+        </form>
+    <?php endforeach; ?>
+<?php endif; ?>

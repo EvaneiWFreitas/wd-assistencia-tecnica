@@ -15,7 +15,10 @@ class EquipamentosController extends Controller
         $q = trim($_GET['q'] ?? '');
 
         $sql = 'SELECT 
+    e.id,
+    e.cliente_id,
     e.codigo, 
+    e.modelo,
     c.nome AS cliente_nome, 
     cat.nome AS categoria_nome, 
     e.tipo_equipamento, 

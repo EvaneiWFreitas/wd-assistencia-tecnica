@@ -1,12 +1,12 @@
--- =====================================================================
--- W&D - ERP Assistência Técnica
+﻿-- =====================================================================
+-- W&D - ERP AssistÃªncia TÃ©cnica
 -- Estrutura completa do banco de dados (MySQL 8 / MariaDB)
 -- =====================================================================
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ---------------------------------------------------------------------
--- Perfis e permissões
+-- Perfis e permissÃµes
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS perfis (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     perfil_id INT UNSIGNED NOT NULL,
     tecnico_id INT UNSIGNED DEFAULT NULL,
     telefone VARCHAR(30) DEFAULT NULL,
+    foto VARCHAR(255) DEFAULT NULL,
     status TINYINT(1) NOT NULL DEFAULT 1,
     ultimo_acesso DATETIME DEFAULT NULL,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -82,6 +83,7 @@ CREATE TABLE IF NOT EXISTS clientes (
     numero VARCHAR(20) DEFAULT NULL,
     complemento VARCHAR(80) DEFAULT NULL,
     bairro VARCHAR(100) DEFAULT NULL,
+    foto VARCHAR(255) DEFAULT NULL,
     cidade VARCHAR(100) DEFAULT NULL,
     estado VARCHAR(2) DEFAULT NULL,
     observacoes TEXT DEFAULT NULL,
@@ -170,7 +172,7 @@ CREATE TABLE IF NOT EXISTS defeitos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- Técnicos
+-- TÃ©cnicos
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS tecnicos (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -179,6 +181,7 @@ CREATE TABLE IF NOT EXISTS tecnicos (
     telefone VARCHAR(30) DEFAULT NULL,
     email VARCHAR(150) DEFAULT NULL,
     endereco VARCHAR(200) DEFAULT NULL,
+    foto VARCHAR(255) DEFAULT NULL,
     especialidade VARCHAR(150) DEFAULT NULL,
     data_contratacao DATE DEFAULT NULL,
     situacao VARCHAR(20) NOT NULL DEFAULT 'ativo',
@@ -188,7 +191,7 @@ CREATE TABLE IF NOT EXISTS tecnicos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- Ordens de Serviço
+-- Ordens de ServiÃ§o
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS ordens_servico (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -260,7 +263,7 @@ CREATE TABLE IF NOT EXISTS os_itens (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- Orçamentos
+-- OrÃ§amentos
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS orcamentos (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -292,7 +295,7 @@ CREATE TABLE IF NOT EXISTS itens_orcamentos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- Peças / Estoque
+-- PeÃ§as / Estoque
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS categorias_pecas (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -311,6 +314,7 @@ CREATE TABLE IF NOT EXISTS fornecedores (
     numero VARCHAR(20) DEFAULT NULL,
     complemento VARCHAR(80) DEFAULT NULL,
     bairro VARCHAR(100) DEFAULT NULL,
+    foto VARCHAR(255) DEFAULT NULL,
     cidade VARCHAR(100) DEFAULT NULL,
     estado VARCHAR(2) DEFAULT NULL,
     contato VARCHAR(120) DEFAULT NULL,
@@ -499,7 +503,7 @@ CREATE TABLE IF NOT EXISTS anexos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- Configurações, licenças, auditoria, backups
+-- ConfiguraÃ§Ãµes, licenÃ§as, auditoria, backups
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS configuracoes (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -545,16 +549,16 @@ CREATE TABLE IF NOT EXISTS backups (
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- =====================================================================
--- DADOS INICIAIS (referência)
+-- DADOS INICIAIS (referÃªncia)
 -- =====================================================================
 
 INSERT INTO perfis (nome, slug, descricao) VALUES
-('Super Administrador', 'super_admin', 'Proprietário do software, acesso total'),
-('Administrador', 'admin', 'Administrador da assistência técnica'),
+('Super Administrador', 'super_admin', 'ProprietÃ¡rio do software, acesso total'),
+('Administrador', 'admin', 'Administrador da assistÃªncia tÃ©cnica'),
 ('Gerente', 'gerente', 'Gerente operacional'),
-('Recepcionista', 'recepcionista', 'Recepção e atendimento'),
-('Técnico', 'tecnico', 'Técnico de manutenção'),
-('Financeiro', 'financeiro', 'Responsável financeiro'),
+('Recepcionista', 'recepcionista', 'RecepÃ§Ã£o e atendimento'),
+('TÃ©cnico', 'tecnico', 'TÃ©cnico de manutenÃ§Ã£o'),
+('Financeiro', 'financeiro', 'ResponsÃ¡vel financeiro'),
 ('Estoquista', 'estoquista', 'Controle de estoque')
 ON DUPLICATE KEY UPDATE nome = VALUES(nome);
 
@@ -566,27 +570,27 @@ INSERT INTO permissoes (chave, descricao, grupo) VALUES
 ('equipamentos.gerenciar','Gerenciar equipamentos','Equipamentos'),
 ('defeitos.acessar','Visualizar defeitos','Defeitos'),
 ('defeitos.gerenciar','Gerenciar defeitos','Defeitos'),
-('os.acessar','Visualizar ordens de serviço','Ordens de Serviço'),
-('os.gerenciar','Gerenciar ordens de serviço','Ordens de Serviço'),
-('orcamentos.acessar','Visualizar orçamentos','Orçamentos'),
-('orcamentos.gerenciar','Gerenciar orçamentos','Orçamentos'),
+('os.acessar','Visualizar ordens de serviÃ§o','Ordens de ServiÃ§o'),
+('os.gerenciar','Gerenciar ordens de serviÃ§o','Ordens de ServiÃ§o'),
+('orcamentos.acessar','Visualizar orÃ§amentos','OrÃ§amentos'),
+('orcamentos.gerenciar','Gerenciar orÃ§amentos','OrÃ§amentos'),
 ('estoque.acessar','Visualizar estoque','Estoque'),
 ('estoque.gerenciar','Gerenciar estoque','Estoque'),
 ('fornecedores.acessar','Visualizar fornecedores','Fornecedores'),
 ('fornecedores.gerenciar','Gerenciar fornecedores','Fornecedores'),
-('tecnicos.acessar','Visualizar técnicos','Técnicos'),
-('tecnicos.gerenciar','Gerenciar técnicos','Técnicos'),
+('tecnicos.acessar','Visualizar tÃ©cnicos','TÃ©cnicos'),
+('tecnicos.gerenciar','Gerenciar tÃ©cnicos','TÃ©cnicos'),
 ('garantias.acessar','Visualizar garantias','Garantias'),
 ('garantias.gerenciar','Gerenciar garantias','Garantias'),
 ('financeiro.acessar','Visualizar financeiro','Financeiro'),
 ('financeiro.gerenciar','Gerenciar financeiro','Financeiro'),
-('relatorios.acessar','Visualizar relatórios','Relatórios'),
-('usuarios.acessar','Visualizar usuários','Usuários'),
-('usuarios.gerenciar','Gerenciar usuários','Usuários'),
-('configuracoes.acessar','Visualizar configurações','Configurações'),
-('configuracoes.gerenciar','Gerenciar configurações','Configurações'),
-('licenca.acessar','Visualizar licença','Licença'),
-('licenca.gerenciar','Gerenciar licença','Licença'),
+('relatorios.acessar','Visualizar relatÃ³rios','RelatÃ³rios'),
+('usuarios.acessar','Visualizar usuÃ¡rios','UsuÃ¡rios'),
+('usuarios.gerenciar','Gerenciar usuÃ¡rios','UsuÃ¡rios'),
+('configuracoes.acessar','Visualizar configuraÃ§Ãµes','ConfiguraÃ§Ãµes'),
+('configuracoes.gerenciar','Gerenciar configuraÃ§Ãµes','ConfiguraÃ§Ãµes'),
+('licenca.acessar','Visualizar licenÃ§a','LicenÃ§a'),
+('licenca.gerenciar','Gerenciar licenÃ§a','LicenÃ§a'),
 ('backup.acessar','Visualizar backups','Backup'),
 ('backup.gerenciar','Gerenciar backups','Backup'),
 ('auditoria.acessar','Visualizar auditoria','Auditoria')
@@ -621,74 +625,74 @@ WHERE p.slug = 'estoquista'
 AND pe.chave IN ('dashboard.acessar','estoque.acessar','estoque.gerenciar','fornecedores.acessar','fornecedores.gerenciar');
 
 INSERT INTO categorias_equipamentos (nome, descricao) VALUES
-('TV LED','Televisores com retroiluminação LED'),
-('TV LCD','Televisores de cristal líquido'),
+('TV LED','Televisores com retroiluminaÃ§Ã£o LED'),
+('TV LCD','Televisores de cristal lÃ­quido'),
 ('TV OLED','Televisores com painel OLED'),
 ('TV QLED','Televisores com tecnologia Quantum Dot'),
 ('Smart TV','Televisores com recursos inteligentes'),
 ('TV Plasma','Televisores de plasma'),
-('Monitor','Monitores de vídeo'),
+('Monitor','Monitores de vÃ­deo'),
 ('Computador','Desktop e similares'),
-('Notebook','Computadores portáteis'),
+('Notebook','Computadores portÃ¡teis'),
 ('Aparelho de Som','Receiver, amplificadores e afins'),
 ('Home Theater','Sistemas de home theater'),
-('DVD / Blu-ray','Reprodutores de mídia'),
+('DVD / Blu-ray','Reprodutores de mÃ­dia'),
 ('Projetor','Projetores de imagem'),
-('Fonte Eletrônica','Fontes de alimentação'),
-('Placa Eletrônica','Placas avulsas'),
+('Fonte EletrÃ´nica','Fontes de alimentaÃ§Ã£o'),
+('Placa EletrÃ´nica','Placas avulsas'),
 ('Outros','Outros equipamentos');
 
 INSERT INTO categorias_defeitos (nome) VALUES
-('Alimentação / Fonte'),
+('AlimentaÃ§Ã£o / Fonte'),
 ('Imagem / Painel'),
-('Áudio'),
-('Backlight / Iluminação'),
+('Ãudio'),
+('Backlight / IluminaÃ§Ã£o'),
 ('Placa Principal'),
 ('T-CON'),
 ('Sistema / Software'),
 ('Conectividade'),
 ('Superaquecimento'),
-('Físico / Estrutural');
+('FÃ­sico / Estrutural');
 
 INSERT INTO defeitos (categoria_id, descricao, solucao) VALUES
-((SELECT id FROM categorias_defeitos WHERE nome='Alimentação / Fonte' LIMIT 1),'TV não liga','Verificar fonte, fusível, capacitores e tensões de saída'),
-((SELECT id FROM categorias_defeitos WHERE nome='Alimentação / Fonte' LIMIT 1),'TV liga e desliga','Verificar proteção da fonte e capacitores estufados'),
-((SELECT id FROM categorias_defeitos WHERE nome='Alimentação / Fonte' LIMIT 1),'Defeito na fonte','Substituir componentes da fonte de alimentação'),
-((SELECT id FROM categorias_defeitos WHERE nome='Alimentação / Fonte' LIMIT 1),'Curto-circuito','Localizar componente em curto e substituir'),
+((SELECT id FROM categorias_defeitos WHERE nome='AlimentaÃ§Ã£o / Fonte' LIMIT 1),'TV nÃ£o liga','Verificar fonte, fusÃ­vel, capacitores e tensÃµes de saÃ­da'),
+((SELECT id FROM categorias_defeitos WHERE nome='AlimentaÃ§Ã£o / Fonte' LIMIT 1),'TV liga e desliga','Verificar proteÃ§Ã£o da fonte e capacitores estufados'),
+((SELECT id FROM categorias_defeitos WHERE nome='AlimentaÃ§Ã£o / Fonte' LIMIT 1),'Defeito na fonte','Substituir componentes da fonte de alimentaÃ§Ã£o'),
+((SELECT id FROM categorias_defeitos WHERE nome='AlimentaÃ§Ã£o / Fonte' LIMIT 1),'Curto-circuito','Localizar componente em curto e substituir'),
 ((SELECT id FROM categorias_defeitos WHERE nome='Imagem / Painel' LIMIT 1),'Sem imagem','Verificar T-CON, cabos flat e painel'),
 ((SELECT id FROM categorias_defeitos WHERE nome='Imagem / Painel' LIMIT 1),'Imagem escura','Verificar backlight e T-CON'),
 ((SELECT id FROM categorias_defeitos WHERE nome='Imagem / Painel' LIMIT 1),'Linhas na tela','Verificar T-CON, cabos flat e painel'),
-((SELECT id FROM categorias_defeitos WHERE nome='Imagem / Painel' LIMIT 1),'Tela branca','Verificar T-CON e conexões do painel'),
+((SELECT id FROM categorias_defeitos WHERE nome='Imagem / Painel' LIMIT 1),'Tela branca','Verificar T-CON e conexÃµes do painel'),
 ((SELECT id FROM categorias_defeitos WHERE nome='Imagem / Painel' LIMIT 1),'Tela azul','Verificar fonte de sinal e placa principal'),
-((SELECT id FROM categorias_defeitos WHERE nome='Áudio' LIMIT 1),'Sem áudio','Verificar amplificador de áudio e alto-falantes'),
-((SELECT id FROM categorias_defeitos WHERE nome='Backlight / Iluminação' LIMIT 1),'Problema na iluminação LED','Substituir barras/tiras de LED'),
-((SELECT id FROM categorias_defeitos WHERE nome='Backlight / Iluminação' LIMIT 1),'Problemas de backlight','Verificar driver de backlight e tiras de LED'),
+((SELECT id FROM categorias_defeitos WHERE nome='Ãudio' LIMIT 1),'Sem Ã¡udio','Verificar amplificador de Ã¡udio e alto-falantes'),
+((SELECT id FROM categorias_defeitos WHERE nome='Backlight / IluminaÃ§Ã£o' LIMIT 1),'Problema na iluminaÃ§Ã£o LED','Substituir barras/tiras de LED'),
+((SELECT id FROM categorias_defeitos WHERE nome='Backlight / IluminaÃ§Ã£o' LIMIT 1),'Problemas de backlight','Verificar driver de backlight e tiras de LED'),
 ((SELECT id FROM categorias_defeitos WHERE nome='Placa Principal' LIMIT 1),'Defeito na placa principal','Substituir ou reparar placa principal'),
 ((SELECT id FROM categorias_defeitos WHERE nome='T-CON' LIMIT 1),'Defeito na T-CON','Verificar/substituir placa T-CON'),
-((SELECT id FROM categorias_defeitos WHERE nome='Sistema / Software' LIMIT 1),'Defeito no sistema operacional','Restaurar firmware / atualização'),
-((SELECT id FROM categorias_defeitos WHERE nome='Conectividade' LIMIT 1),'Problemas de Wi-Fi','Verificar módulo Wi-Fi e configuração'),
+((SELECT id FROM categorias_defeitos WHERE nome='Sistema / Software' LIMIT 1),'Defeito no sistema operacional','Restaurar firmware / atualizaÃ§Ã£o'),
+((SELECT id FROM categorias_defeitos WHERE nome='Conectividade' LIMIT 1),'Problemas de Wi-Fi','Verificar mÃ³dulo Wi-Fi e configuraÃ§Ã£o'),
 ((SELECT id FROM categorias_defeitos WHERE nome='Conectividade' LIMIT 1),'HDMI sem funcionamento','Verificar portas HDMI e controladora'),
-((SELECT id FROM categorias_defeitos WHERE nome='Superaquecimento' LIMIT 1),'Superaquecimento','Verificar ventilação e dissipação'),
-((SELECT id FROM categorias_defeitos WHERE nome='Físico / Estrutural' LIMIT 1),'Tela trincada/danificada','Avaliar substituição do painel');
+((SELECT id FROM categorias_defeitos WHERE nome='Superaquecimento' LIMIT 1),'Superaquecimento','Verificar ventilaÃ§Ã£o e dissipaÃ§Ã£o'),
+((SELECT id FROM categorias_defeitos WHERE nome='FÃ­sico / Estrutural' LIMIT 1),'Tela trincada/danificada','Avaliar substituiÃ§Ã£o do painel');
 
 INSERT INTO categorias_pecas (nome) VALUES
 ('LEDs de Backlight'),('Barras de LED'),('Fontes'),('Placas Principais'),('Placas T-CON'),
 ('Capacitores'),('Resistores'),('Diodos'),('Transistores'),('Circuitos Integrados'),
-('Conectores'),('Cabos Flat'),('Fusíveis'),('Componentes Diversos');
+('Conectores'),('Cabos Flat'),('FusÃ­veis'),('Componentes Diversos');
 
 INSERT INTO servicos (nome, descricao, categoria, valor_padrao) VALUES
-('Diagnóstico técnico','Avaliação completa do equipamento','Diagnóstico',80.00),
-('Reparo em fonte de alimentação','Manutenção/reparo da fonte','Reparo',180.00),
-('Troca de barra de LED','Substituição de tiras de backlight','Reparo',250.00),
-('Reparo em placa principal','Manutenção da placa principal','Reparo',300.00),
-('Troca de placa T-CON','Substituição da placa T-CON','Reparo',220.00),
-('Limpeza interna','Limpeza técnica do equipamento','Manutenção',100.00),
-('Reinstalação de firmware','Atualização/restauração de software','Software',150.00);
+('DiagnÃ³stico tÃ©cnico','AvaliaÃ§Ã£o completa do equipamento','DiagnÃ³stico',80.00),
+('Reparo em fonte de alimentaÃ§Ã£o','ManutenÃ§Ã£o/reparo da fonte','Reparo',180.00),
+('Troca de barra de LED','SubstituiÃ§Ã£o de tiras de backlight','Reparo',250.00),
+('Reparo em placa principal','ManutenÃ§Ã£o da placa principal','Reparo',300.00),
+('Troca de placa T-CON','SubstituiÃ§Ã£o da placa T-CON','Reparo',220.00),
+('Limpeza interna','Limpeza tÃ©cnica do equipamento','ManutenÃ§Ã£o',100.00),
+('ReinstalaÃ§Ã£o de firmware','AtualizaÃ§Ã£o/restauraÃ§Ã£o de software','Software',150.00);
 
 INSERT INTO configuracoes (chave, valor, grupo) VALUES
-('empresa_nome','W&D Assistência Técnica','empresa'),
+('empresa_nome','W&D AssistÃªncia TÃ©cnica','empresa'),
 ('empresa_razao_social','','empresa'),
-('empresa_fantasia','W&D Assistência Técnica','empresa'),
+('empresa_fantasia','W&D AssistÃªncia TÃ©cnica','empresa'),
 ('empresa_cnpj','','empresa'),
 ('empresa_ie','','empresa'),
 ('empresa_telefone','','empresa'),
@@ -701,16 +705,17 @@ INSERT INTO configuracoes (chave, valor, grupo) VALUES
 ('empresa_estado','','empresa'),
 ('empresa_cep','','empresa'),
 ('empresa_logo','','empresa'),
-('empresa_horario','Seg à Sex: 08h às 18h | Sáb: 08h às 12h','empresa'),
+('empresa_horario','Seg Ã  Sex: 08h Ã s 18h | SÃ¡b: 08h Ã s 12h','empresa'),
 ('os_prefixo','OS','numeracao'),
 ('os_proximo_numero','1','numeracao'),
 ('moeda','BRL','geral'),
 ('tema_padrao','light','aparencia'),
-('termos_garantia','O serviço possui garantia sobre o defeito reparado, não cobrindo mau uso, quedas, oscilações de energia ou intervenção de terceiros.','termos'),
-('termos_recebimento','O cliente declara que o equipamento foi recebido nas condições descritas e autoriza o diagnóstico técnico. Equipamentos não retirados em até 90 dias estarão sujeitos a taxas de armazenagem.','termos'),
+('termos_garantia','O serviÃ§o possui garantia sobre o defeito reparado, nÃ£o cobrindo mau uso, quedas, oscilaÃ§Ãµes de energia ou intervenÃ§Ã£o de terceiros.','termos'),
+('termos_recebimento','O cliente declara que o equipamento foi recebido nas condiÃ§Ãµes descritas e autoriza o diagnÃ³stico tÃ©cnico. Equipamentos nÃ£o retirados em atÃ© 90 dias estarÃ£o sujeitos a taxas de armazenagem.','termos'),
 ('email_smtp_host','','email'),
 ('email_smtp_port','587','email'),
 ('email_smtp_user','','email'),
 ('email_smtp_pass','','email'),
 ('email_remetente','','email')
 ON DUPLICATE KEY UPDATE chave = VALUES(chave);
+
