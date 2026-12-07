@@ -55,10 +55,11 @@
                                 <td class="fw-semibold"><?= e($d['descricao']) ?></td>
                                 <td class="small text-muted"><?= e(mb_strimwidth($d['solucao'] ?? '-', 0, 60, '...')) ?></td>
                                 <td class="text-end text-nowrap">
-                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit<?= $d['id'] ?>"><i class="fas fa-pen"></i></button>
+                                    <a href="<?= url('defeitos/ver/' . $d['id']) ?>" class="btn btn-sm btn-outline-secondary" title="Visualizar"><i class="fas fa-eye"></i></a>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit<?= $d['id'] ?>" title="Editar"><i class="fas fa-pen"></i></button>
                                     <form method="POST" action="<?= url('defeitos/excluir/' . $d['id']) ?>" class="d-inline" data-confirm="Excluir este defeito?">
                                         <?= csrf_field() ?>
-                                        <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger" title="Excluir"><i class="fas fa-trash"></i></button>
                                     </form>
                                 </td>
                             </tr>

@@ -17,8 +17,6 @@ if (!$installed && !str_starts_with($path, 'install')) {
     exit;
 }
 
-require __DIR__ . '/routes/web.php';
-
 try {
     $router = new Router();
     $router->load(__DIR__ . '/routes/web.php');

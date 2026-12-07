@@ -1,17 +1,6 @@
-﻿<?php
+<?php
 $nomeEmpresa = $nomeEmpresa ?? setting('empresa_nome', 'W&D Assistência Técnica');
-$favicon = '';
-if (isset($empresa) && is_array($empresa) && !empty($empresa['favicon'])) {
-    $favicon = $empresa['favicon'];
-} else {
-    $favicon = (string) setting('site_favicon', '');
-}
-$faviconUrl = $favicon ? url('public/' . $favicon) : url('public/uploads/logo/' . '');
-if (!$favicon) {
-    // fallback to company logo if any
-    $logoFallback = (string) setting('empresa_logo', '');
-    $faviconUrl = $logoFallback ? url('public/' . $logoFallback) : '';
-}
+$empresaFavicon = (isset($empresa) && is_array($empresa)) ? $empresa : null;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -21,10 +10,9 @@ if (!$favicon) {
     <meta name="description" content="<?= e($nomeEmpresa) ?> - Assistência técnica especializada em eletrônicos. Solicite orçamento online e acompanhe sua ordem de serviço.">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title><?= e($pageTitle ?? $nomeEmpresa) ?></title>
-    <?php if (!empty($faviconUrl)): ?>
-    <link rel="icon" href="<?= e($faviconUrl) ?>">
-    <link rel="shortcut icon" href="<?= e($faviconUrl) ?>">
-    <?php endif; ?>
+    <!-- Favicon -->
+    <?= favicon_tags($empresaFavicon) ?>
+    <!-- Fim do Favicon -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

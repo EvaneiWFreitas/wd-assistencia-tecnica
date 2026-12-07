@@ -17,6 +17,13 @@ class SiteConteudoController extends Controller
             'empresa_horario','empresa_cnpj','empresa_logo',
             'site_favicon','site_logo_menu','site_hero_images',
             'site_hero_titulo','site_hero_destaque','site_hero_subtitulo','site_hero_badge',
+            'site_brand_subtitulo',
+            'site_menu_1_label','site_menu_1_href',
+            'site_menu_2_label','site_menu_2_href',
+            'site_menu_3_label','site_menu_3_href',
+            'site_menu_4_label','site_menu_4_href',
+            'site_menu_cta1_label','site_menu_cta1_href',
+            'site_menu_cta2_label','site_menu_cta2_href',
         ];
         $config = [];
         foreach ($keys as $k) {
@@ -29,7 +36,7 @@ class SiteConteudoController extends Controller
         }
 
         $this->view('site_conteudo/index', [
-            'pageTitle' => 'Conteúdo do Site',
+            'pageTitle' => 'ConteÃºdo do Site',
             'config' => $config,
             'heroImages' => $heroImages,
         ]);
@@ -40,7 +47,7 @@ class SiteConteudoController extends Controller
         $this->verifyCsrf();
         $campos = $_POST['config'] ?? [];
         if (!is_array($campos)) {
-            $this->flashError('Dados inválidos.');
+            $this->flashError('Dados invÃ¡lidos.');
             $this->redirect('site-conteudo');
         }
         $permitidos = [
@@ -48,6 +55,13 @@ class SiteConteudoController extends Controller
             'empresa_endereco','empresa_numero','empresa_bairro','empresa_cidade','empresa_estado','empresa_cep',
             'empresa_horario','empresa_cnpj',
             'site_hero_titulo','site_hero_destaque','site_hero_subtitulo','site_hero_badge',
+            'site_brand_subtitulo',
+            'site_menu_1_label','site_menu_1_href',
+            'site_menu_2_label','site_menu_2_href',
+            'site_menu_3_label','site_menu_3_href',
+            'site_menu_4_label','site_menu_4_href',
+            'site_menu_cta1_label','site_menu_cta1_href',
+            'site_menu_cta2_label','site_menu_cta2_href',
         ];
         foreach ($campos as $chave => $valor) {
             $chave = preg_replace('/[^a-z0-9_]/i', '', (string) $chave);
@@ -55,8 +69,8 @@ class SiteConteudoController extends Controller
             $valor = is_array($valor) ? implode(',', $valor) : trim((string) $valor);
             $this->upsertConfig($chave, $valor, str_starts_with($chave, 'site_') ? 'site' : 'empresa');
         }
-        Audit::log('editar', 'configuracoes', null, 'Conteúdo do site atualizado');
-        $this->flashSuccess('Informações do site salvas.');
+        Audit::log('editar', 'configuracoes', null, 'ConteÃºdo do site atualizado');
+        $this->flashSuccess('InformaÃ§Ãµes do site salvas.');
         $this->redirect('site-conteudo');
     }
 
@@ -75,7 +89,7 @@ class SiteConteudoController extends Controller
                     $uploaded++;
                 }
             } catch (\Throwable $e) {
-                $this->flashWarning('Imagem "' . ($file['name'] ?? '') . '" não enviada: ' . $e->getMessage());
+                $this->flashWarning('Imagem "' . ($file['name'] ?? '') . '" nÃ£o enviada: ' . $e->getMessage());
             }
         }
         $this->upsertConfig('site_hero_images', json_encode(array_values($images), JSON_UNESCAPED_SLASHES), 'site');
@@ -83,7 +97,7 @@ class SiteConteudoController extends Controller
             Audit::log('upload', 'configuracoes', null, 'Imagens de fundo do site atualizadas');
             $this->flashSuccess($uploaded . ' imagem(ns) de fundo adicionada(s).');
         } else {
-            $this->flashError('Nenhuma imagem válida foi enviada.');
+            $this->flashError('Nenhuma imagem vÃ¡lida foi enviada.');
         }
         $this->redirect('site-conteudo');
     }
@@ -114,15 +128,23 @@ class SiteConteudoController extends Controller
         $this->verifyCsrf();
         $type = $_POST['tipo'] ?? 'favicon';
         $map = [
-            'favicon' => ['key' => 'site_favicon', 'dir' => 'site/icons', 'label' => 'Ícone do navegador'],
+            'favicon' => ['key' => 'site_favicon', 'dir' => 'site/icons', 'label' => 'Ãcone do navegador'],
             'logo_menu' => ['key' => 'site_logo_menu', 'dir' => 'site/icons', 'label' => 'Logo do menu superior'],
         ];
         if (!isset($map[$type])) {
-            $this->flashError('Tipo de ícone inválido.');
+            $this->flashError('Tipo de Ã­cone invÃ¡lido.');
             $this->redirect('site-conteudo');
         }
         try {
-            $path = Upload::store($_FILES['icone'] ?? [], $map[$type]['dir'], 2097152);
+                        $allowed = Upload::IMAGE_TYPES;
+            if ($type === 'favicon') {
+                $allowed['image/x-icon'] = 'ico';
+                $allowed['image/x-ico'] = 'ico';
+                $allowed['image/vnd.microsoft.icon'] = 'ico';
+                $allowed['image/svg+xml'] = 'svg';
+                $allowed['image/svg'] = 'svg';
+            }
+            $path = Upload::store($_FILES['icone'] ?? [], $map[$type]['dir'], 2097152, $allowed);
             if (!$path) {
                 $this->flashError('Selecione uma imagem.');
                 $this->redirect('site-conteudo');
@@ -147,14 +169,14 @@ class SiteConteudoController extends Controller
             'logo_menu' => 'site_logo_menu',
         ];
         if (!isset($map[$type])) {
-            $this->flashError('Tipo inválido.');
+            $this->flashError('Tipo invÃ¡lido.');
             $this->redirect('site-conteudo');
         }
         $old = setting($map[$type], '');
         if ($old) Upload::delete($old);
         $this->upsertConfig($map[$type], '', 'site');
-        Audit::log('excluir', 'configuracoes', null, 'Ícone removido: ' . $type);
-        $this->flashSuccess('Ícone removido.');
+        Audit::log('excluir', 'configuracoes', null, 'Ãcone removido: ' . $type);
+        $this->flashSuccess('Ãcone removido.');
         $this->redirect('site-conteudo');
     }
 
@@ -195,3 +217,4 @@ class SiteConteudoController extends Controller
         return [$files];
     }
 }
+

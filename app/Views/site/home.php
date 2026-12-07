@@ -1,48 +1,5 @@
-﻿<?php include __DIR__ . '/home_styles.php'; ?>
+<?php include __DIR__ . '/_header.php'; ?>
 
-<div class="topbar">
-  <div class="container">
-    <div class="row">
-      <div class="items">
-        <?php if ($tel): ?><span><i class="fa-solid fa-phone"></i><a href="tel:<?= e(preg_replace('/\D+/', '', $tel)) ?>"><?= e($tel) ?></a></span><?php endif; ?>
-        <?php if (!empty($empresa['email'])): ?><span class="hide-m"><i class="fa-solid fa-envelope"></i><a href="mailto:<?= e($empresa['email']) ?>"><?= e($empresa['email']) ?></a></span><?php endif; ?>
-        <span class="hide-m"><i class="fa-regular fa-clock"></i><?= e($empresa['horario'] ?? 'Seg a Sex: 08h às 18h') ?></span>
-      </div>
-      <div class="items">
-        <span><i class="fa-solid fa-location-dot"></i><?= e($enderecoCompleto ?: ($empresa['cidade'] ?? 'Atendimento especializado')) ?></span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<header class="header">
-  <div class="container">
-    <div class="nav" id="mainNav">
-      <a class="brand" href="<?= url('') ?>">
-        <?php
-          $logoMenu = !empty($empresa['logo_menu']) ? $empresa['logo_menu'] : (!empty($empresa['logo']) ? $empresa['logo'] : '');
-        ?>
-        <?php if (!empty($logoMenu)): ?>
-          <img src="<?= url('public/' . e($logoMenu)) ?>" alt="<?= e($nomeEmpresa) ?>" class="brand-logo">
-        <?php else: ?>
-          <span class="brand-mark"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-        <?php endif; ?>
-        <span><?= e($nomeEmpresa) ?><small>Assistência Técnica Especializada</small></span>
-      </a>
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
-      <nav class="nav-links">
-        <a href="#servicos">Serviços</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#acompanhar">Acompanhar OS</a>
-        <a href="#contato">Contato</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-outline" href="<?= url('login') ?>"><i class="fa-regular fa-user"></i> Área do cliente</a>
-        <a class="btn btn-primary" href="#solicitar">Solicitar orçamento</a>
-      </div>
-    </div>
-  </div>
-</header>
 
 <section class="hero" id="inicio">
   <?php
@@ -62,8 +19,8 @@
   <div class="container hero-content">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow"><span></span> <?= e($empresa['hero_badge'] ?? 'Atendimento ágil, transparente e com garantia') ?></div>
-        <h1><?= e($empresa['hero_titulo'] ?? 'Seu equipamento em boas mãos,') ?> <span class="accent"><?= e($empresa['hero_destaque'] ?? 'do diagnóstico à entrega.') ?></span></h1>
+        <div class="eyebrow"><span></span> <?= e($empresa['hero_badge'] ?? 'Atendimento Ã¡gil, transparente e com garantia') ?></div>
+        <h1><?= e($empresa['hero_titulo'] ?? 'Seu equipamento em boas mãos,') ?> <span class="accent"><?= e($empresa['hero_destaque'] ?? 'do diagnóstico Ã  entrega.') ?></span></h1>
         <p><?= e($empresa['hero_subtitulo'] ?? 'Assistência técnica especializada em eletrônicos com laudo claro, orçamento sem surpresa e acompanhamento online do seu reparo em cada etapa.') ?></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#solicitar"><i class="fa-solid fa-calendar-check"></i> Solicitar atendimento</a>
@@ -88,7 +45,7 @@
           <div class="alert-success-box">
             <i class="fa-solid fa-circle-check" style="font-size:34px;color:#1e8a57;margin-bottom:10px"></i>
             <h3>Solicitação recebida!</h3>
-            <p>Olá, <?= e($sucesso['nome'] ?? '') ?>. Registramos seu pedido com sucesso.</p>
+            <p>OlÃ¡, <?= e($sucesso['nome'] ?? '') ?>. Registramos seu pedido com sucesso.</p>
             <div class="proto">Protocolo: <?= e($sucesso['protocolo'] ?? '-') ?></div>
             <p style="margin-top:14px;font-size:14px">Guarde este número para acompanhar o andamento.</p>
           </div>
@@ -159,19 +116,19 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">Nossos serviços</span>
-      <h2>Soluções completas para o seu equipamento</h2>
+      <h2>Soluções Completas para o seu equipamento</h2>
       <p>Do diagnóstico ao reparo, cuidamos de cada detalhe com processo técnico e comunicação clara.</p>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon"><i class="fa-solid fa-tv"></i></div>
         <h3>TVs e Smart TVs</h3>
-        <p>Reparo em LED, LCD, OLED e Smart TVs: sem imagem, sem áudio, não liga, backlight e mais.</p>
+        <p>Reparo em LED, LCD, OLED e Smart TVs: sem imagem, sem Ã¡udio, não liga, backlight e mais.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fa-solid fa-microchip"></i></div>
         <h3>Placas e eletrônicos</h3>
-        <p>Manutenção em placas, fontes, monitores e aparelhos eletrônicos com análise técnica precisa.</p>
+        <p>Manutenção em placas, fontes, monitores e aparelhos eletrônicos com anÃ¡lise técnica precisa.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fa-solid fa-stethoscope"></i></div>
@@ -191,14 +148,14 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">Como funciona</span>
-      <h2>Simples, rápido e sem burocracia</h2>
-      <p>Você solicita, a gente cuida do resto — com transparência em cada etapa.</p>
+      <h2>Simples, rÃ¡pido e sem burocracia</h2>
+      <p>Você solicita, a gente cuida do resto â€” com transparência em cada etapa.</p>
     </div>
     <div class="how-grid">
       <div class="step">
         <div class="step-num">1</div>
         <h3>Solicite o atendimento</h3>
-        <p>Preencha o formulário ou chame no WhatsApp com os dados do equipamento.</p>
+        <p>Preencha o formulÃ¡rio ou chame no WhatsApp com os dados do equipamento.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
@@ -286,13 +243,13 @@
           <?php endif; ?>
           <li>
             <div class="ic"><i class="fa-regular fa-clock"></i></div>
-            <div><strong>Horário de atendimento</strong><span><?= e($empresa['horario'] ?? 'Consulte nossos horários') ?></span></div>
+            <div><strong>HorÃ¡rio de atendimento</strong><span><?= e($empresa['horario'] ?? 'Consulte nossos horÃ¡rios') ?></span></div>
           </li>
         </ul>
 
         <div class="notice">
           <i class="fa-solid fa-circle-info"></i>
-          <div><strong>Dica:</strong> informe o modelo e o defeito com o máximo de detalhes. Isso agiliza o diagnóstico.</div>
+          <div><strong>Dica:</strong> informe o modelo e o defeito com o mÃ¡ximo de detalhes. Isso agiliza o diagnóstico.</div>
         </div>
       </div>
 
@@ -410,7 +367,7 @@
 
               <div class="form-group full">
                 <label for="defeito_informado">Descreva o problema *</label>
-                <textarea id="defeito_informado" name="defeito_informado" required placeholder="Conte o que está acontecendo: não liga, sem imagem, chiado, tela quebrada, etc."><?= e($old['defeito_informado'] ?? '') ?></textarea>
+                <textarea id="defeito_informado" name="defeito_informado" required placeholder="Conte o que estÃ¡ acontecendo: não liga, sem imagem, chiado, tela quebrada, etc."><?= e($old['defeito_informado'] ?? '') ?></textarea>
               </div>
 
               <div class="form-group full">
@@ -434,7 +391,7 @@
     <div class="section-head">
       <span class="section-kicker">Acompanhamento</span>
       <h2>Consulte o status da sua ordem de serviço</h2>
-      <p>Já abriu uma solicitação? Informe o protocolo para ver o andamento do reparo.</p>
+      <p>JÃ¡ abriu uma solicitação? Informe o protocolo para ver o andamento do reparo.</p>
     </div>
     <form class="track-box" method="GET" action="<?= url('consulta') ?>">
       <div class="fg">
@@ -454,17 +411,17 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">Dúvidas frequentes</span>
-      <h2>Perguntas rápidas</h2>
+      <h2>Perguntas rÃ¡pidas</h2>
       <p>Algumas respostas para te ajudar antes do atendimento.</p>
     </div>
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" type="button">Quanto custa o diagnóstico? <i class="fa-solid fa-chevron-down"></i></button>
-        <div class="faq-a">O valor do diagnóstico pode variar conforme o tipo de equipamento. Entre em contato ou envie sua solicitação que informamos as condições antes de qualquer procedimento.</div>
+        <div class="faq-a">O valor do diagnóstico pode variar conforme o tipo de equipamento. Entre em contato ou envie sua solicitação que informamos as condiçÃµes antes de qualquer procedimento.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">O serviço tem garantia? <i class="fa-solid fa-chevron-down"></i></button>
-        <div class="faq-a">Sim. Os serviços realizados possuem garantia sobre o reparo executado, conforme as condições informadas na ordem de serviço.</div>
+        <div class="faq-a">Sim. Os serviços realizados possuem garantia sobre o reparo executado, conforme as condiçÃµes informadas na ordem de serviço.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">Preciso levar o aparelho até a loja? <i class="fa-solid fa-chevron-down"></i></button>
@@ -478,131 +435,10 @@
   </div>
 </section>
 
-<section class="cta-band" id="contato">
-  <div class="container">
-    <div class="cta-row">
-      <div>
-        <h2>Pronto para consertar seu equipamento?</h2>
-        <p>Fale com a <?= e($nomeEmpresa) ?> e receba atendimento técnico de confiança.</p>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-light" href="<?= e($waLink) ?>" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</a>
-        <a class="btn btn-outline" style="border-color:rgba(255,255,255,.5);color:#fff;background:transparent" href="#solicitar"><i class="fa-solid fa-calendar-check"></i> Solicitar atendimento</a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="brand">
-          <?php if (!empty($logoMenu)): ?>
-            <img src="<?= url('public/' . e($logoMenu)) ?>" alt="<?= e($nomeEmpresa) ?>" class="brand-logo">
-          <?php else: ?>
-            <span class="brand-mark"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-          <?php endif; ?>
-          <span><?= e($nomeEmpresa) ?><small>Assistência Técnica</small></span>
-        </div>
-        <p>Assistência técnica especializada em eletrônicos, com diagnóstico honesto, reparo de qualidade e atendimento próximo ao cliente.</p>
-      </div>
-      <div>
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#solicitar">Solicitar atendimento</a></li>
-          <li><a href="#acompanhar">Acompanhar OS</a></li>
-          <li><a href="<?= url('login') ?>">Área restrita</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Serviços</h4>
-        <ul>
-          <li><a href="#solicitar">Conserto de TVs</a></li>
-          <li><a href="#solicitar">Smart TVs</a></li>
-          <li><a href="#solicitar">Placas e fontes</a></li>
-          <li><a href="#solicitar">Diagnóstico técnico</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <ul class="footer-contact">
-          <?php if ($tel): ?><li><i class="fa-solid fa-phone"></i><a href="<?= e($waLink) ?>" target="_blank" rel="noopener"><?= e($tel) ?></a></li><?php endif; ?>
-          <?php if (!empty($empresa['email'])): ?><li><i class="fa-solid fa-envelope"></i><a href="mailto:<?= e($empresa['email']) ?>"><?= e($empresa['email']) ?></a></li><?php endif; ?>
-          <?php if ($enderecoCompleto): ?><li><i class="fa-solid fa-location-dot"></i><span><?= e($enderecoCompleto) ?></span></li><?php endif; ?>
-          <li><i class="fa-regular fa-clock"></i><span><?= e($empresa['horario'] ?? '') ?></span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; <?= date('Y') ?> <?= e($nomeEmpresa) ?>. Todos os direitos reservados.</span>
-      <span>Atendimento profissional para seus eletrônicos.</span>
-    </div>
-  </div>
-</footer>
+<?php include __DIR__ . '/_footer.php'; ?>
 
-<a class="wa-float" href="<?= e($waLink) ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
-<script>
-(function(){
-  var toggle = document.getElementById('mobileToggle');
-  var nav = document.getElementById('mainNav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function(){ nav.classList.toggle('open'); });
-    nav.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
-  }
-  document.querySelectorAll('.faq-q').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var item = btn.closest('.faq-item');
-      var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
-      if (!wasOpen) item.classList.add('open');
-    });
-  });
-  // CEP autofill
-  var cep = document.querySelector('[data-cep]');
-  if (cep) {
-    cep.addEventListener('blur', function(){
-      var v = cep.value.replace(/\D/g,'');
-      if (v.length !== 8) return;
-      fetch('https://viacep.com.br/ws/' + v + '/json/').then(function(r){return r.json()}).then(function(d){
-        if (d.erro) return;
-        var set = function(id,val){ var el=document.getElementById(id); if(el && !el.value) el.value=val||''; };
-        set('endereco', d.logradouro); set('bairro', d.bairro); set('cidade', d.localidade); set('estado', d.uf);
-      }).catch(function(){});
-    });
-  }
-  // smooth anchor offset for sticky header
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var id = a.getAttribute('href');
-      if (!id || id === '#') return;
-      var el = document.querySelector(id);
-      if (!el) return;
-      e.preventDefault();
-      var top = el.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({top: top, behavior: 'smooth'});
-    });
-  });
 
-  // hero background slider
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-bg-slide'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
-  var current = 0;
-  var timer = null;
-  function goSlide(n){
-    if (!slides.length) return;
-    current = (n + slides.length) % slides.length;
-    slides.forEach(function(s,i){ s.classList.toggle('active', i === current); });
-    dots.forEach(function(d,i){ d.classList.toggle('active', i === current); });
-  }
-  function startSlider(){
-    if (slides.length <= 1) return;
-    timer = setInterval(function(){ goSlide(current + 1); }, 5000);
-  }
-  dots.forEach(function(d){ d.addEventListener('click', function(){ goSlide(parseInt(d.dataset.slide,10)||0); if(timer){clearInterval(timer); startSlider();} }); });
-  startSlider();
-})();
-</script>
+
+

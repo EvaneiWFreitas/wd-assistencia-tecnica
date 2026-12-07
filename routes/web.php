@@ -1,7 +1,7 @@
 <?php
 /*
  * Tabela de rotas do sistema.
- * Formato: [MÉTODO, PADRÃO, 'Controlador@acao', [middlewares]]
+ * Formato: [MÃ‰TODO, PADRÃƒO, 'Controlador@acao', [middlewares]]
  */
 
 use App\Core\License;
@@ -9,26 +9,31 @@ use App\Core\License;
 $auth = ['auth'];
 
 return [
-    // Site público (landing page)
-    ['GET',  '/',          'SiteController@home', []],
-    ['GET',  '/site',      'SiteController@home', []],
+    // Site pÃºblico (landing page)
+    ['GET',  '/',           'SiteController@home', []],
+    ['GET',  '/site',       'SiteController@home', []],
+    ['GET',  '/favicon.ico','SiteController@favicon', []],
     ['POST', '/solicitar', 'SiteController@solicitar', []],
+    ['GET',  '/servicos',      'SiteController@servicos', []],
+    ['GET',  '/como-funciona', 'SiteController@comoFunciona', []],
+    ['GET',  '/acompanhar',    'SiteController@acompanhar', []],
+    ['GET',  '/contato',       'SiteController@contato', []],
 
-    // Autenticação
+    // AutenticaÃ§Ã£o
     ['GET',  '/login',  'AuthController@showLogin', ['guest']],
     ['POST', '/login',  'AuthController@login', ['guest']],
     ['GET',  '/logout', 'AuthController@logout', ['auth']],
 
-    // Consulta pública de OS
+    // Consulta pÃºblica de OS
     ['GET',  '/consulta',      'ConsultaController@index', []],
     ['POST', '/consulta',      'ConsultaController@buscar', []],
     ['GET',  '/consulta/{codigo}', 'ConsultaController@index', []],
 
-    // Solicitações recebidas pelo site
+    // SolicitaÃ§Ãµes recebidas pelo site
     ['GET',  '/solicitacoes',  'SolicitacoesController@index', ['auth', 'license', 'permission:os.acessar']],
     ['POST', '/solicitacoes/excluir/{id}', 'SolicitacoesController@destroy', ['auth', 'license', 'permission:os.gerenciar']],
 
-    // Conteúdo do site público
+    // ConteÃºdo do site pÃºblico
     ['GET',  '/site-conteudo',                 'SiteConteudoController@index', ['auth', 'license', 'permission:configuracoes.acessar']],
     ['POST', '/site-conteudo/salvar',          'SiteConteudoController@save', ['auth', 'license', 'permission:configuracoes.gerenciar']],
     ['POST', '/site-conteudo/hero/upload',     'SiteConteudoController@uploadHero', ['auth', 'license', 'permission:configuracoes.gerenciar']],
@@ -60,12 +65,13 @@ return [
 
     // Defeitos
     ['GET',  '/defeitos',               'DefeitosController@index', ['auth', 'license', 'permission:defeitos.acessar']],
+    ['GET',  '/defeitos/ver/{id}',      'DefeitosController@show', ['auth', 'license', 'permission:defeitos.acessar']],
     ['GET',  '/defeitos/cadastro',      'DefeitosController@create', ['auth', 'license', 'permission:defeitos.gerenciar']],
     ['GET',  '/defeitos/editar/{id}',   'DefeitosController@edit', ['auth', 'license', 'permission:defeitos.gerenciar']],
     ['POST', '/defeitos/salvar',        'DefeitosController@save', ['auth', 'license', 'permission:defeitos.gerenciar']],
     ['POST', '/defeitos/excluir/{id}',  'DefeitosController@destroy', ['auth', 'license', 'permission:defeitos.gerenciar']],
 
-    // Ordens de Serviço
+    // Ordens de ServiÃ§o
     ['GET',  '/os',                    'OrdensServicoController@index', ['auth', 'license', 'permission:os.acessar']],
     ['GET',  '/os/cadastro',           'OrdensServicoController@create', ['auth', 'license', 'permission:os.gerenciar']],
     ['GET',  '/os/editar/{id}',        'OrdensServicoController@edit', ['auth', 'license', 'permission:os.gerenciar']],
@@ -78,7 +84,7 @@ return [
     ['GET',  '/os/imprimir/{id}',      'OrdensServicoController@print', ['auth', 'license', 'permission:os.acessar']],
     ['POST', '/os/excluir/{id}',       'OrdensServicoController@destroy', ['auth', 'license', 'permission:os.gerenciar']],
 
-    // Orçamentos
+    // OrÃ§amentos
     ['GET',  '/orcamentos',              'OrcamentosController@index', ['auth', 'license', 'permission:orcamentos.acessar']],
     ['GET',  '/orcamentos/cadastro',     'OrcamentosController@create', ['auth', 'license', 'permission:orcamentos.gerenciar']],
     ['POST', '/orcamentos/salvar',       'OrcamentosController@save', ['auth', 'license', 'permission:orcamentos.gerenciar']],
@@ -86,7 +92,7 @@ return [
     ['POST', '/orcamentos/status/{id}',  'OrcamentosController@changeStatus', ['auth', 'license', 'permission:orcamentos.gerenciar']],
     ['GET',  '/orcamentos/imprimir/{id}', 'OrcamentosController@print', ['auth', 'license', 'permission:orcamentos.acessar']],
 
-    // Peças / Estoque
+    // PeÃ§as / Estoque
     ['GET',  '/pecas',                  'PecasController@index', ['auth', 'license', 'permission:estoque.acessar']],
     ['GET',  '/pecas/cadastro',         'PecasController@create', ['auth', 'license', 'permission:estoque.gerenciar']],
     ['GET',  '/pecas/editar/{id}',      'PecasController@edit', ['auth', 'license', 'permission:estoque.gerenciar']],
@@ -102,7 +108,7 @@ return [
     ['POST', '/fornecedores/salvar',        'FornecedoresController@save', ['auth', 'license', 'permission:fornecedores.gerenciar']],
     ['POST', '/fornecedores/excluir/{id}',  'FornecedoresController@destroy', ['auth', 'license', 'permission:fornecedores.gerenciar']],
 
-    // Técnicos
+    // TÃ©cnicos
     ['GET',  '/tecnicos',               'TecnicosController@index', ['auth', 'license', 'permission:tecnicos.acessar']],
     ['GET',  '/tecnicos/cadastro',      'TecnicosController@create', ['auth', 'license', 'permission:tecnicos.gerenciar']],
     ['GET',  '/tecnicos/editar/{id}',   'TecnicosController@edit', ['auth', 'license', 'permission:tecnicos.gerenciar']],
@@ -128,12 +134,12 @@ return [
     ['POST', '/financeiro/caixa/movimentar',   'FinanceiroController@movimentarCaixa', ['auth', 'license', 'permission:financeiro.gerenciar']],
     ['POST', '/financeiro/caixa/fechar',       'FinanceiroController@fecharCaixa', ['auth', 'license', 'permission:financeiro.gerenciar']],
 
-    // Relatórios
+    // RelatÃ³rios
     ['GET',  '/relatorios',            'RelatoriosController@index', ['auth', 'license', 'permission:relatorios.acessar']],
     ['GET',  '/relatorios/{tipo}',     'RelatoriosController@gerar', ['auth', 'license', 'permission:relatorios.acessar']],
     ['GET',  '/relatorios/{tipo}/exportar', 'RelatoriosController@exportar', ['auth', 'license', 'permission:relatorios.acessar']],
 
-    // Usuários
+    // UsuÃ¡rios
     ['GET',  '/usuarios',               'UsuariosController@index', ['auth', 'license', 'permission:usuarios.acessar']],
     ['GET',  '/usuarios/cadastro',      'UsuariosController@create', ['auth', 'license', 'permission:usuarios.gerenciar']],
     ['GET',  '/usuarios/editar/{id}',   'UsuariosController@edit', ['auth', 'license', 'permission:usuarios.gerenciar']],
@@ -141,7 +147,7 @@ return [
     ['POST', '/usuarios/salvar',        'UsuariosController@save', ['auth', 'license', 'permission:usuarios.gerenciar']],
     ['POST', '/usuarios/excluir/{id}',  'UsuariosController@destroy', ['auth', 'license', 'permission:usuarios.gerenciar']],
 
-    // Configurações
+    // ConfiguraÃ§Ãµes
     ['GET',  '/configuracoes',          'ConfiguracoesController@index', ['auth', 'license', 'permission:configuracoes.acessar']],
     ['POST', '/configuracoes/salvar',   'ConfiguracoesController@save', ['auth', 'license', 'permission:configuracoes.gerenciar']],
     ['POST', '/configuracoes/logo',     'ConfiguracoesController@uploadLogo', ['auth', 'license', 'permission:configuracoes.gerenciar']],
@@ -162,3 +168,4 @@ return [
     // Auditoria (Master)
     ['GET',  '/auditoria',          'UsuariosController@auditoria', ['auth', 'license', 'permission:auditoria.acessar']],
 ];
+

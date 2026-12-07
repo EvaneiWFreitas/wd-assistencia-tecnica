@@ -296,9 +296,84 @@ if (!function_exists('setting')) {
     }
 }
 
+if (!function_exists('favicon_info')) {
+    /** Resolve o ícone do navegador (favicon) ativo com fallback e cache-busting. */
+    function favicon_info(?array $empresa = null): array
+    {
+        $candidates = [];
+        if (is_array($empresa) && !empty($empresa['favicon'])) {
+            $candidates[] = $empresa['favicon'];
+        }
+        $candidates[] = setting('site_favicon', '');
+        $candidates[] = setting('empresa_logo', '');
+        $candidates[] = 'favicon.ico';
+
+        $mimeMap = [
+            'png'  => 'image/png',
+            'svg'  => 'image/svg+xml',
+            'ico'  => 'image/x-icon',
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'webp' => 'image/webp',
+            'gif'  => 'image/gif',
+        ];
+
+        foreach ($candidates as $candidate) {
+            $raw = trim((string) $candidate);
+            if ($raw === '') {
+                continue;
+            }
+            if (preg_match('#^https?://#i', $raw)) {
+                $ext = strtolower(pathinfo((string) parse_url($raw, PHP_URL_PATH), PATHINFO_EXTENSION));
+                return [
+                    'path'    => $raw,
+                    'fs_path' => '',
+                    'url'     => $raw,
+                    'type'    => $mimeMap[$ext] ?? 'image/x-icon',
+                ];
+            }
+            $rel = ltrim(str_replace('\\', '/', $raw), '/');
+            $fsPath = PUBLIC_PATH . '/' . $rel;
+            if (!is_file($fsPath)) {
+                continue;
+            }
+            $ext = strtolower(pathinfo($rel, PATHINFO_EXTENSION));
+            return [
+                'path'    => $rel,
+                'fs_path' => $fsPath,
+                'url'     => url('public/' . $rel) . '?v=' . filemtime($fsPath),
+                'type'    => $mimeMap[$ext] ?? 'image/x-icon',
+            ];
+        }
+
+        return [
+            'path'    => '',
+            'fs_path' => '',
+            'url'     => '',
+            'type'    => 'image/x-icon',
+        ];
+    }
+}
+
+if (!function_exists('favicon_tags')) {
+    /** Gera as tags HTML <link> para o favicon no <head>. */
+    function favicon_tags(?array $empresa = null): string
+    {
+        $info = favicon_info($empresa);
+        if ($info['url'] === '') {
+            return '';
+        }
+        $href = e($info['url']);
+        $type = e($info['type']);
+        return '<link rel="icon" href="' . $href . '" type="' . $type . '">' . "\n"
+            . '    <link rel="shortcut icon" href="' . $href . '" type="' . $type . '">' . "\n"
+            . '    <link rel="apple-touch-icon" href="' . $href . '">';
+    }
+}
+
 if (!function_exists('audit')) {
     /** Registra ação na auditoria. */
-    function audit(string $acao, string $tabela = null, $registroId = null, string $detalhes = null): void
+    function audit(string $acao, ?string $tabela = null, $registroId = null, ?string $detalhes = null): void
     {
         try {
             \App\Core\Audit::log($acao, $tabela, $registroId, $detalhes);

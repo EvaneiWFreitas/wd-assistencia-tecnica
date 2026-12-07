@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $config = $config ?? [];
 $heroImages = $heroImages ?? [];
 $val = fn($k, $d='') => e($config[$k] ?? $d);
@@ -71,6 +71,61 @@ $logoEmpresa = $config['empresa_logo'] ?? '';
               <input type="text" name="config[empresa_horario]" class="form-control" value="<?= $val('empresa_horario') ?>" placeholder="Seg a Sex: 08h às 18h | Sáb: 08h às 12h">
             </div>
 
+            <div class="col-12"><hr class="my-1"><div class="fw-semibold small text-uppercase text-muted">Menu superior do site</div></div>
+            <div class="col-md-6">
+              <label class="form-label">Subtítulo da marca (no menu)</label>
+              <input type="text" name="config[site_brand_subtitulo]" class="form-control" value="<?= $val('site_brand_subtitulo') ?>" placeholder="Assistência Técnica Especializada">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 1 - Nome</label>
+              <input type="text" name="config[site_menu_1_label]" class="form-control" value="<?= $val('site_menu_1_label') ?>" placeholder="Serviços">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 1 - Link</label>
+              <input type="text" name="config[site_menu_1_href]" class="form-control" value="<?= $val('site_menu_1_href') ?>" placeholder="#servicos">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 2 - Nome</label>
+              <input type="text" name="config[site_menu_2_label]" class="form-control" value="<?= $val('site_menu_2_label') ?>" placeholder="Como funciona">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 2 - Link</label>
+              <input type="text" name="config[site_menu_2_href]" class="form-control" value="<?= $val('site_menu_2_href') ?>" placeholder="#como-funciona">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 3 - Nome</label>
+              <input type="text" name="config[site_menu_3_label]" class="form-control" value="<?= $val('site_menu_3_label') ?>" placeholder="Acompanhar OS">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 3 - Link</label>
+              <input type="text" name="config[site_menu_3_href]" class="form-control" value="<?= $val('site_menu_3_href') ?>" placeholder="#acompanhar">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 4 - Nome</label>
+              <input type="text" name="config[site_menu_4_label]" class="form-control" value="<?= $val('site_menu_4_label') ?>" placeholder="Contato">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Menu 4 - Link</label>
+              <input type="text" name="config[site_menu_4_href]" class="form-control" value="<?= $val('site_menu_4_href') ?>" placeholder="#contato">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Botão 1 (contorno) - Nome</label>
+              <input type="text" name="config[site_menu_cta1_label]" class="form-control" value="<?= $val('site_menu_cta1_label') ?>" placeholder="Área do cliente">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Botão 1 - Link</label>
+              <input type="text" name="config[site_menu_cta1_href]" class="form-control" value="<?= $val('site_menu_cta1_href') ?>" placeholder="login">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Botão 2 (principal) - Nome</label>
+              <input type="text" name="config[site_menu_cta2_label]" class="form-control" value="<?= $val('site_menu_cta2_label') ?>" placeholder="Solicitar Orçamento">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Botão 2 - Link</label>
+              <input type="text" name="config[site_menu_cta2_href]" class="form-control" value="<?= $val('site_menu_cta2_href') ?>" placeholder="#solicitar">
+            </div>
+            <div class="col-12"><small class="text-muted">Dica: use <code>#secao</code> para rolar na página ou <code>login</code>/<code>consulta</code> para páginas internas.</small></div>
+
             <div class="col-12"><hr class="my-1"><div class="fw-semibold small text-uppercase text-muted">Texto principal (banner)</div></div>
             <div class="col-md-6">
               <label class="form-label">Frase de destaque (badge)</label>
@@ -105,8 +160,12 @@ $logoEmpresa = $config['empresa_logo'] ?? '';
           <div class="fw-semibold mb-1">Ícone do navegador (favicon)</div>
           <div class="text-muted small mb-2">Aparece na aba/barra do navegador.</div>
           <div class="d-flex align-items-center gap-3 mb-2">
-            <?php if ($favicon): ?>
-              <img src="<?= url('public/' . e($favicon)) ?>" alt="Favicon" style="width:48px;height:48px;object-fit:contain;border:1px solid #e5e7eb;border-radius:8px;padding:4px;background:#fff">
+            <?php
+              $faviconFs = $favicon ? PUBLIC_PATH . '/' . ltrim((string) $favicon, '/') : '';
+              $faviconSrc = ($favicon && is_file($faviconFs)) ? url('public/' . ltrim((string) $favicon, '/')) . '?v=' . filemtime($faviconFs) : '';
+            ?>
+            <?php if ($faviconSrc !== ''): ?>
+              <img src="<?= e($faviconSrc) ?>" alt="Favicon" style="width:48px;height:48px;object-fit:contain;border:1px solid #e5e7eb;border-radius:8px;padding:4px;background:#fff">
             <?php else: ?>
               <div class="text-muted small border rounded p-2">Sem ícone</div>
             <?php endif; ?>
@@ -114,7 +173,7 @@ $logoEmpresa = $config['empresa_logo'] ?? '';
           <form method="POST" action="<?= url('site-conteudo/icone') ?>" enctype="multipart/form-data" class="d-flex gap-2 flex-wrap">
             <?= csrf_field() ?>
             <input type="hidden" name="tipo" value="favicon">
-            <input type="file" name="icone" class="form-control form-control-sm" accept="image/*" required>
+            <input type="file" name="icone" class="form-control form-control-sm" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/svg+xml,.ico" required>
             <button class="btn btn-sm btn-outline-primary">Enviar</button>
           </form>
           <?php if ($favicon): ?>
@@ -143,7 +202,7 @@ $logoEmpresa = $config['empresa_logo'] ?? '';
           <form method="POST" action="<?= url('site-conteudo/icone') ?>" enctype="multipart/form-data" class="d-flex gap-2 flex-wrap">
             <?= csrf_field() ?>
             <input type="hidden" name="tipo" value="logo_menu">
-            <input type="file" name="icone" class="form-control form-control-sm" accept="image/*" required>
+            <input type="file" name="icone" class="form-control form-control-sm" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/svg+xml,.ico" required>
             <button class="btn btn-sm btn-outline-primary">Enviar</button>
           </form>
           <?php if ($logoMenu): ?>
@@ -197,3 +256,6 @@ $logoEmpresa = $config['empresa_logo'] ?? '';
     <?php endif; ?>
   </div>
 </div>
+
+
+

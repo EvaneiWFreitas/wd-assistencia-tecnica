@@ -9,3 +9,18 @@
 [2026-12-06 09:51:15] Value of type null is not callable em C:\xampp\htdocs\wd-assistencia-tecnica\app\Views\clientes\form.php:20
 [2026-12-06 09:51:51] Value of type null is not callable em C:\xampp\htdocs\wd-assistencia-tecnica\app\Views\clientes\form.php:20
 [2026-12-06 09:52:06] Value of type null is not callable em C:\xampp\htdocs\wd-assistencia-tecnica\app\Views\clientes\form.php:20
+[2026-12-07 08:13:38] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:13:42] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:14:36] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:14:39] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:14:41] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:14:42] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:14:47] Controlador não encontrado: App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:125
+[2026-12-07 08:29:37] Ação contato não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:30:18] Ação acompanhar não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:30:20] Ação comoFunciona não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:30:22] Ação servicos não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:36:16] Ação acompanhar não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:36:19] Ação comoFunciona não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:36:21] Ação servicos não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130
+[2026-12-07 08:36:59] Ação acompanhar não encontrada em App\Controllers\SiteController em C:\xampp\htdocs\wd-assistencia-tecnica\app\Core\Router.php:130

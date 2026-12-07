@@ -32,6 +32,40 @@ class DefeitosController extends Controller
         ]);
     }
 
+    public function show($id): void
+    {
+        $defeito = Database::first(
+            'SELECT d.*, c.nome AS categoria_nome
+             FROM defeitos d
+             LEFT JOIN categorias_defeitos c ON c.id = d.categoria_id
+             WHERE d.id = ?',
+            [(int) $id]
+        );
+        if (!$defeito) {
+            $this->flashError('Defeito não encontrado.');
+            $this->redirect('defeitos');
+        }
+
+        $termo = '%' . $defeito['descricao'] . '%';
+        $ordens = Database::select(
+            'SELECT o.id, o.numero, o.data_abertura, o.status, o.valor_total, o.defeito_informado, o.defeito_constatado, c.nome AS cliente_nome
+             FROM ordens_servico o
+             JOIN clientes c ON c.id = o.cliente_id
+             WHERE o.defeito_informado LIKE ? OR o.defeito_constatado LIKE ?
+             ORDER BY o.id DESC
+             LIMIT 25',
+            [$termo, $termo]
+        );
+        $categorias = Database::select('SELECT * FROM categorias_defeitos ORDER BY nome');
+
+        $this->view('defeitos/show', [
+            'pageTitle' => 'Defeito: ' . $defeito['descricao'],
+            'defeito' => $defeito,
+            'ordens' => $ordens,
+            'categorias' => $categorias,
+        ]);
+    }
+
     public function create(): void
     {
         $this->redirect('defeitos');
@@ -69,6 +103,9 @@ class DefeitosController extends Controller
             Audit::log('criar', 'defeitos', $id, 'Defeito criado');
         }
         $this->flashSuccess('Defeito salvo.');
+        if (($_POST['return_to'] ?? '') === 'show' && $id) {
+            $this->redirect('defeitos/ver/' . $id);
+        }
         $this->redirect('defeitos');
     }
 

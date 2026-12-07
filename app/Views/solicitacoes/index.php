@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $q = $q ?? '';
 $status = $status ?? '';
 $solicitacoes = $solicitacoes ?? [];

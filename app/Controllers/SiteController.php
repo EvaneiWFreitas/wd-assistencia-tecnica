@@ -14,15 +14,15 @@ class SiteController extends Controller
             'nome'      => setting('empresa_nome', 'W&D Assistência Técnica'),
             'telefone'  => setting('empresa_telefone', ''),
             'whatsapp'  => setting('empresa_whatsapp', setting('empresa_telefone', '')),
-            'email'     => setting('empresa_email', ''),
-            'endereco'  => trim(implode(', ', array_filter([
-                setting('empresa_endereco', ''),
-                setting('empresa_numero', ''),
-                setting('empresa_bairro', ''),
+            'email'     => setting('empresa_email', 'prwilliannascimento@hotmail.com'),
+            'endereço'  => trim(implode(', ', array_filter([
+                setting('empresa_endereco', 'Rua Dardo'),
+                setting('empresa_numero', 'Vilar dos Teles'),
+                setting('empresa_bairro', 'São João de Meriti/RJ'),
             ]))),
             'cidade'    => setting('empresa_cidade', ''),
             'estado'    => setting('empresa_estado', ''),
-            'horario'   => setting('empresa_horario', 'Seg a Sex: 08h às 18h | Sáb: 08h às 12h'),
+            'horario'   => setting('empresa_horario', 'Seg à Sex: 08h às 18h | Sáb: 08h às 12h'),
             'logo'      => setting('empresa_logo', ''),
             'favicon'   => setting('site_favicon', ''),
             'logo_menu' => setting('site_logo_menu', ''),
@@ -31,6 +31,26 @@ class SiteController extends Controller
             'hero_destaque' => setting('site_hero_destaque', 'do diagnóstico à entrega.'),
             'hero_subtitulo'=> setting('site_hero_subtitulo', 'Assistência técnica especializada em eletrônicos com laudo claro, orçamento sem surpresa e acompanhamento online do seu reparo em cada etapa.'),
         ];
+
+        // Garante que labels/hrefs de menu tenham valores padrão (caso o banco esteja vazio)
+        if (!isset($empresa['menu_1_label']) || $empresa['menu_1_label']==='') {
+            $empresa['menu_1_label'] = 'Serviços'; $empresa['menu_1_href']  = 'servicos';
+        }
+        if (!isset($empresa['menu_2_label']) || $empresa['menu_2_label']==='') {
+            $empresa['menu_2_label'] = 'Como funciona'; $empresa['menu_2_href']  = 'como-funciona';
+        }
+        if (!isset($empresa['menu_3_label']) || $empresa['menu_3_label']==='') {
+            $empresa['menu_3_label'] = 'Acompanhar OS'; $empresa['menu_3_href']  = 'acompanhar';
+        }
+        if (!isset($empresa['menu_4_label']) || $empresa['menu_4_label']==='') {
+            $empresa['menu_4_label'] = 'Contato'; $empresa['menu_4_href']  = 'contato';
+        }
+        if (!isset($empresa['menu_cta1_label']) || $empresa['menu_cta1_label']==='') {
+            $empresa['menu_cta1_label'] = 'Área do cliente'; $empresa['menu_cta1_href']  = 'login';
+        }
+        if (!isset($empresa['menu_cta2_label']) || $empresa['menu_cta2_label']==='') {
+            $empresa['menu_cta2_label'] = 'Solicitar Orçamento'; $empresa['menu_cta2_href']  = '#solicitar';
+        }
 
         $heroImages = [];
         $rawHero = setting('site_hero_images', '');
@@ -189,6 +209,143 @@ class SiteController extends Controller
             'protocolo' => $protocolo,
             'nome' => $nome,
         ];
-        $this->redirect('?enviado=1#solicitar');
+$this->redirect('?enviado=1#solicitar');
+    }
+
+    public function servicos(): void
+    {
+        [$empresa, $heroImages, $categorias, $marcas] = $this->baseData();
+        $this->view("site/servicos", [
+            "pageTitle" => "Serviços - " . $empresa["nome"],
+            "empresa" => $empresa,
+            "categorias" => $categorias,
+            "marcas" => $marcas,
+            "heroImages" => $heroImages,
+            "errors" => $this->errors(),
+            "old" => $_SESSION["_old"] ?? [],
+            "sucesso" => $_SESSION["site_sucesso"] ?? null,
+        ], "site");
+    }
+
+    public function comoFunciona(): void
+    {
+        [$empresa, $heroImages, $categorias, $marcas] = $this->baseData();
+        $this->view("site/como-funciona", [
+            "pageTitle" => "Como funciona - " . $empresa["nome"],
+            "empresa" => $empresa,
+            "categorias" => $categorias,
+            "marcas" => $marcas,
+            "heroImages" => $heroImages,
+            "errors" => $this->errors(),
+            "old" => $_SESSION["_old"] ?? [],
+            "sucesso" => $_SESSION["site_sucesso"] ?? null,
+        ], "site");
+    }
+
+    public function acompanhar(): void
+    {
+        [$empresa, $heroImages, $categorias, $marcas] = $this->baseData();
+        $this->view("site/acompanhar", [
+            "pageTitle" => "Acompanhar OS - " . $empresa["nome"],
+            "empresa" => $empresa,
+            "categorias" => $categorias,
+            "marcas" => $marcas,
+            "heroImages" => $heroImages,
+            "errors" => $this->errors(),
+            "old" => $_SESSION["_old"] ?? [],
+            "sucesso" => $_SESSION["site_sucesso"] ?? null,
+        ], "site");
+    }
+
+    public function contato(): void
+    {
+        [$empresa, $heroImages, $categorias, $marcas] = $this->baseData();
+        $this->view("site/contato", [
+            "pageTitle" => "Contato - " . $empresa["nome"],
+            "empresa" => $empresa,
+            "categorias" => $categorias,
+            "marcas" => $marcas,
+            "heroImages" => $heroImages,
+            "errors" => $this->errors(),
+            "old" => $_SESSION["_old"] ?? [],
+            "sucesso" => $_SESSION["site_sucesso"] ?? null,
+        ], "site");
+        unset($_SESSION["_old"], $_SESSION["site_sucesso"]);
+    }
+
+    public function favicon(): void
+    {
+        $info = favicon_info();
+        if ($info['fs_path'] !== '' && is_file($info['fs_path'])) {
+            header('Content-Type: ' . $info['type']);
+            header('Content-Length: ' . filesize($info['fs_path']));
+            header('Cache-Control: public, max-age=86400');
+            readfile($info['fs_path']);
+            exit;
+        }
+        http_response_code(204);
+        exit;
+    }
+
+    private function baseData(): array
+    {
+        $empresa = [
+            "nome"      => setting("empresa_nome", "W&D Assistência Técnica"),
+            "telefone"  => setting("empresa_telefone", ""),
+            "whatsapp"  => setting("empresa_whatsapp", setting("empresa_telefone", "")),
+            "email"     => setting("empresa_email", ""),
+            "endereco"  => trim(implode(", ", array_filter([
+                setting("empresa_endereco", ""),
+                setting("empresa_numero", ""),
+                setting("empresa_bairro", ""),
+            ]))),
+            "cidade"    => setting("empresa_cidade", ""),
+            "estado"    => setting("empresa_estado", ""),
+            "horario"   => setting("empresa_horario", "Seg a Sex: 08h às 18h | Sáb: 08h às 12h"),
+            "logo"      => setting("empresa_logo", ""),
+            "favicon"   => setting("site_favicon", ""),
+            "logo_menu" => setting("site_logo_menu", ""),
+            "hero_badge"    => setting("site_hero_badge", "Atendimento ágil, transparente e com garantia"),
+            "hero_titulo"   => setting("site_hero_titulo", "Seu equipamento em boas mãos,"),
+            "hero_destaque" => setting("site_hero_destaque", "do diagnóstico à entrega."),
+            "hero_subtitulo"=> setting("site_hero_subtitulo", "Assistência técnica especializada em eletrônicos com laudo claro, orçamento sem surpresa e acompanhamento online do seu reparo em cada etapa."),
+        ];
+
+        // Garante que labels/hrefs de menu tenham valores padrão (caso o banco esteja vazio)
+        if (!isset($empresa["menu_1_label"]) || $empresa["menu_1_label"]==="") {
+            $empresa["menu_1_label"] = "Serviços"; $empresa["menu_1_href"]  = "servicos";
+        }
+        if (!isset($empresa["menu_2_label"]) || $empresa["menu_2_label"]==="") {
+            $empresa["menu_2_label"] = "Como funciona"; $empresa["menu_2_href"]  = "como-funciona";
+        }
+        if (!isset($empresa["menu_3_label"]) || $empresa["menu_3_label"]==="") {
+            $empresa["menu_3_label"] = "Acompanhar OS"; $empresa["menu_3_href"]  = "acompanhar";
+        }
+        if (!isset($empresa["menu_4_label"]) || $empresa["menu_4_label"]==="") {
+            $empresa["menu_4_label"] = "Contato"; $empresa["menu_4_href"]  = "contato";
+        }
+        if (!isset($empresa["menu_cta1_label"]) || $empresa["menu_cta1_label"]==="") {
+            $empresa["menu_cta1_label"] = "Área do cliente"; $empresa["menu_cta1_href"]  = "login";
+        }
+        if (!isset($empresa["menu_cta2_label"]) || $empresa["menu_cta2_label"]==="") {
+            $empresa["menu_cta2_label"] = "Solicitar Orçamento"; $empresa["menu_cta2_href"]  = "#solicitar";
+        }
+
+        $heroImages = [];
+        $rawHero = setting("site_hero_images", "");
+        $decoded = json_decode((string) $rawHero, true);
+        if (is_array($decoded)) {
+            $heroImages = array_values(array_filter($decoded));
+        }
+
+        try {
+            $categorias = Database::select("SELECT id, nome FROM categorias_equipamentos ORDER BY nome");
+            $marcas = Database::select("SELECT id, nome FROM marcas ORDER BY nome");
+        } catch (\Throwable $e) {
+            $categorias = [];
+            $marcas = [];
+        }
+
+        return [$empresa, $heroImages, $categorias, $marcas];
     }
 }
