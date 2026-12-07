@@ -568,6 +568,8 @@ INSERT INTO permissoes (chave, descricao, grupo) VALUES
 ('clientes.gerenciar','Gerenciar clientes','Clientes'),
 ('equipamentos.acessar','Visualizar equipamentos','Equipamentos'),
 ('equipamentos.gerenciar','Gerenciar equipamentos','Equipamentos'),
+('marcas_modelos.acessar','Visualizar marcas e modelos','Marcas e Modelos'),
+('marcas_modelos.gerenciar','Gerenciar marcas e modelos','Marcas e Modelos'),
 ('defeitos.acessar','Visualizar defeitos','Defeitos'),
 ('defeitos.gerenciar','Gerenciar defeitos','Defeitos'),
 ('os.acessar','Visualizar ordens de serviÃ§o','Ordens de ServiÃ§o'),
@@ -602,12 +604,12 @@ SELECT p.id, pe.id FROM perfis p CROSS JOIN permissoes pe WHERE p.slug IN ('supe
 INSERT IGNORE INTO perfil_permissoes (perfil_id, permissao_id)
 SELECT p.id, pe.id FROM perfis p JOIN permissoes pe
 WHERE p.slug = 'gerente'
-AND pe.chave IN ('dashboard.acessar','clientes.acessar','clientes.gerenciar','equipamentos.acessar','equipamentos.gerenciar','defeitos.acessar','defeitos.gerenciar','os.acessar','os.gerenciar','orcamentos.acessar','orcamentos.gerenciar','estoque.acessar','estoque.gerenciar','fornecedores.acessar','fornecedores.gerenciar','tecnicos.acessar','tecnicos.gerenciar','garantias.acessar','garantias.gerenciar','relatorios.acessar');
+AND pe.chave IN ('dashboard.acessar','clientes.acessar','clientes.gerenciar','equipamentos.acessar','equipamentos.gerenciar','marcas_modelos.acessar','marcas_modelos.gerenciar','defeitos.acessar','defeitos.gerenciar','os.acessar','os.gerenciar','orcamentos.acessar','orcamentos.gerenciar','estoque.acessar','estoque.gerenciar','fornecedores.acessar','fornecedores.gerenciar','tecnicos.acessar','tecnicos.gerenciar','garantias.acessar','garantias.gerenciar','relatorios.acessar');
 
 INSERT IGNORE INTO perfil_permissoes (perfil_id, permissao_id)
 SELECT p.id, pe.id FROM perfis p JOIN permissoes pe
 WHERE p.slug = 'recepcionista'
-AND pe.chave IN ('dashboard.acessar','clientes.acessar','clientes.gerenciar','equipamentos.acessar','equipamentos.gerenciar','defeitos.acessar','os.acessar','os.gerenciar','orcamentos.acessar','garantias.acessar');
+AND pe.chave IN ('dashboard.acessar','clientes.acessar','clientes.gerenciar','equipamentos.acessar','equipamentos.gerenciar','marcas_modelos.acessar','marcas_modelos.gerenciar','defeitos.acessar','os.acessar','os.gerenciar','orcamentos.acessar','garantias.acessar');
 
 INSERT IGNORE INTO perfil_permissoes (perfil_id, permissao_id)
 SELECT p.id, pe.id FROM perfis p JOIN permissoes pe

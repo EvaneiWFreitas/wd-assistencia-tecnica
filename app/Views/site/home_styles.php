@@ -130,6 +130,13 @@ a{color:inherit}
 .contact-points span,.contact-points a{color:var(--wd-muted);text-decoration:none;font-size:15px}
 .notice{background:#f0f7ff;border:1px solid #d7e8ff;border-radius:12px;padding:16px 18px;color:#3f5f86;font-size:14px;display:flex;gap:12px}
 .notice i{color:var(--wd-blue);margin-top:2px}
+.map-card{margin-top:18px;background:#fff;border:1px solid var(--wd-line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,80,.05)}
+.map-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--wd-line);font-size:14px;font-weight:700;color:var(--wd-navy);flex-wrap:wrap}
+.map-card-head span{display:inline-flex;align-items:center;gap:8px}
+.map-card-head i{color:var(--wd-blue)}
+.map-card-head a{font-size:13px;font-weight:600;color:var(--wd-blue);text-decoration:none}
+.map-card-head a:hover{text-decoration:underline}
+.map-frame{display:block;width:100%;height:260px;border:0}
 .form-card{background:#fff;border:1px solid var(--wd-line);border-radius:20px;padding:32px;box-shadow:0 16px 40px rgba(20,40,80,.06)}
 .form-card h3{margin:0 0 6px;font-size:24px;color:var(--wd-navy)}
 .form-card .sub{margin:0 0 22px;color:var(--wd-muted);font-size:15px}

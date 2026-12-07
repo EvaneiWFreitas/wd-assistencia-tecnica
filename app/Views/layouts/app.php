@@ -22,6 +22,7 @@ $menu = [
     'Atendimento' => [
         ['clientes', 'fa-users', 'Clientes', 'clientes.acessar'],
         ['equipamentos', 'fa-tv', 'Equipamentos', 'equipamentos.acessar'],
+        ['marcas-modelos', 'fa-tags', 'Marcas e Modelos', 'marcas_modelos.acessar'],
         ['defeitos', 'fa-bug', 'Defeitos', 'defeitos.acessar'],
         ['os', 'fa-file-circle-check', 'Ordens de Serviço', 'os.acessar'],
         ['solicitacoes', 'fa-globe', 'Solicitações do Site', 'os.acessar'],

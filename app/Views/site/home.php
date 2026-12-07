@@ -249,7 +249,28 @@
 
         <div class="notice">
           <i class="fa-solid fa-circle-info"></i>
-          <div><strong>Dica:</strong> informe o modelo e o defeito com o mÃ¡ximo de detalhes. Isso agiliza o diagnóstico.</div>
+          <div><strong>Dica:</strong> informe o modelo e o defeito com o máximo de detalhes. Isso agiliza o diagnóstico.</div>
+        </div>
+
+        <?php
+          $mapaPartes = array_filter([
+              $enderecoCompleto ?? '',
+              $empresa['cep'] ?? '',
+          ]);
+          $mapaQuery = $mapaPartes ? implode(', ', $mapaPartes) : ($nomeEmpresa ?? 'Assistência Técnica');
+        ?>
+        <div class="map-card">
+          <div class="map-card-head">
+            <span><i class="fa-solid fa-map-location-dot"></i> Localização da assistência técnica</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=<?= urlencode($mapaQuery) ?>" target="_blank" rel="noopener">Abrir no Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Localização no Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=<?= urlencode($mapaQuery) ?>&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen></iframe>
         </div>
       </div>
 

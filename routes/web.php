@@ -63,6 +63,12 @@ return [
     ['POST', '/equipamentos/excluir/{id}', 'EquipamentosController@destroy', ['auth', 'license', 'permission:equipamentos.gerenciar']],
     ['POST', '/equipamentos/foto/excluir/{id}', 'EquipamentosController@removeFoto', ['auth', 'license', 'permission:equipamentos.gerenciar']],
 
+    ['GET',  '/marcas-modelos',                      'MarcasModelosController@index', ['auth', 'license', 'permission:marcas_modelos.acessar']],
+    ['POST', '/marcas-modelos/marca/salvar',         'MarcasModelosController@saveMarca', ['auth', 'license', 'permission:marcas_modelos.gerenciar']],
+    ['POST', '/marcas-modelos/marca/excluir/{id}',   'MarcasModelosController@destroyMarca', ['auth', 'license', 'permission:marcas_modelos.gerenciar']],
+    ['POST', '/marcas-modelos/modelo/salvar',        'MarcasModelosController@saveModelo', ['auth', 'license', 'permission:marcas_modelos.gerenciar']],
+    ['POST', '/marcas-modelos/modelo/excluir/{id}',  'MarcasModelosController@destroyModelo', ['auth', 'license', 'permission:marcas_modelos.gerenciar']],
+
     // Defeitos
     ['GET',  '/defeitos',               'DefeitosController@index', ['auth', 'license', 'permission:defeitos.acessar']],
     ['GET',  '/defeitos/ver/{id}',      'DefeitosController@show', ['auth', 'license', 'permission:defeitos.acessar']],
