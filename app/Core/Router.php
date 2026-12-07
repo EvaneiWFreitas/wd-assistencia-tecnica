@@ -21,7 +21,10 @@ class Router
             $path = substr($path, strlen($base));
         }
         $path = trim($path, '/');
-        return $path === '' ? '/' : $path;
+        if ($path === '' || $path === 'index.php') {
+            return '/';
+        }
+        return $path;
     }
 
     public function dispatch(): void

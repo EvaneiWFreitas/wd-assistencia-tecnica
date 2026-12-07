@@ -9,6 +9,11 @@ use App\Core\License;
 $auth = ['auth'];
 
 return [
+    // Site público (landing page)
+    ['GET',  '/',          'SiteController@home', []],
+    ['GET',  '/site',      'SiteController@home', []],
+    ['POST', '/solicitar', 'SiteController@solicitar', []],
+
     // Autenticação
     ['GET',  '/login',  'AuthController@showLogin', ['guest']],
     ['POST', '/login',  'AuthController@login', ['guest']],
@@ -19,8 +24,19 @@ return [
     ['POST', '/consulta',      'ConsultaController@buscar', []],
     ['GET',  '/consulta/{codigo}', 'ConsultaController@index', []],
 
+    // Solicitações recebidas pelo site
+    ['GET',  '/solicitacoes',  'SolicitacoesController@index', ['auth', 'license', 'permission:os.acessar']],
+    ['POST', '/solicitacoes/excluir/{id}', 'SolicitacoesController@destroy', ['auth', 'license', 'permission:os.gerenciar']],
+
+    // Conteúdo do site público
+    ['GET',  '/site-conteudo',                 'SiteConteudoController@index', ['auth', 'license', 'permission:configuracoes.acessar']],
+    ['POST', '/site-conteudo/salvar',          'SiteConteudoController@save', ['auth', 'license', 'permission:configuracoes.gerenciar']],
+    ['POST', '/site-conteudo/hero/upload',     'SiteConteudoController@uploadHero', ['auth', 'license', 'permission:configuracoes.gerenciar']],
+    ['POST', '/site-conteudo/hero/remover',    'SiteConteudoController@removeHero', ['auth', 'license', 'permission:configuracoes.gerenciar']],
+    ['POST', '/site-conteudo/icone',           'SiteConteudoController@uploadIcon', ['auth', 'license', 'permission:configuracoes.gerenciar']],
+    ['POST', '/site-conteudo/icone/remover',   'SiteConteudoController@removeIcon', ['auth', 'license', 'permission:configuracoes.gerenciar']],
+
     // Dashboard
-    ['GET',  '/',          'DashboardController@index', ['auth', 'license']],
     ['GET',  '/dashboard', 'DashboardController@index', ['auth', 'license']],
     ['GET',  '/dashboard/dados', 'DashboardController@dados', ['auth', 'license']],
 

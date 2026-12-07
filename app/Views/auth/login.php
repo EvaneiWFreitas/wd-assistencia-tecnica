@@ -45,9 +45,12 @@ $logo = setting('empresa_logo', '');
             </button>
         </form>
 
-        <div class="text-center mt-3">
+        <div class="text-center mt-3 d-flex flex-column gap-2">
             <a href="<?= url('consulta') ?>" class="small text-decoration-none">
                 <i class="fas fa-magnifying-glass me-1"></i> Consultar ordem de serviço
+            </a>
+            <a href="<?= url('site') ?>" class="small text-decoration-none">
+                <i class="fas fa-globe me-1"></i> Ir para o site
             </a>
         </div>
     </div>

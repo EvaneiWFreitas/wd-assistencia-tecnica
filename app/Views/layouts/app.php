@@ -24,6 +24,7 @@ $menu = [
         ['equipamentos', 'fa-tv', 'Equipamentos', 'equipamentos.acessar'],
         ['defeitos', 'fa-bug', 'Defeitos', 'defeitos.acessar'],
         ['os', 'fa-file-circle-check', 'Ordens de Serviço', 'os.acessar'],
+        ['solicitacoes', 'fa-globe', 'Solicitações do Site', 'os.acessar'],
         ['orcamentos', 'fa-file-invoice-dollar', 'Orçamentos', 'orcamentos.acessar'],
         ['garantias', 'fa-shield-halved', 'Garantias', 'garantias.acessar'],
     ],
@@ -38,6 +39,7 @@ $menu = [
     ],
     'Sistema' => [
         ['usuarios', 'fa-user-shield', 'Usuários', 'usuarios.acessar'],
+        ['site-conteudo', 'fa-globe', 'Conteúdo do Site', 'configuracoes.acessar'],
         ['configuracoes', 'fa-gear', 'Configurações', 'configuracoes.acessar'],
         ['licenca', 'fa-key', 'Licença', 'licenca.acessar'],
         ['backup', 'fa-database', 'Backup', 'backup.acessar'],
@@ -52,7 +54,8 @@ $menu = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title><?= e($pageTitle) ?> · <?= e($empresa) ?></title>
-    <link rel="icon" href="<?= $logo ? url('public/' . $logo) : 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/images/favicons/favicon.svg' ?>" type="image/x-icon">
+    <?php $favicon = setting('site_favicon', '') ?: $logo; ?>
+    <link rel="icon" href="<?= $favicon ? url('public/' . $favicon) : '' ?>" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
@@ -85,6 +88,7 @@ $menu = [
             <?php endforeach; ?>
         </nav>
         <div class="sidebar-footer">
+            <a href="<?= url('site') ?>" target="_blank" class="nav-link"><i class="fas fa-globe"></i><span>Ver site</span></a>
             <a href="<?= url('logout') ?>" class="nav-link text-danger"><i class="fas fa-right-from-bracket"></i><span>Sair</span></a>
         </div>
     </aside>
@@ -97,6 +101,7 @@ $menu = [
             <h1 class="page-heading"><?= e($pageTitle) ?></h1>
             <div class="ms-auto d-flex align-items-center gap-2">
                 <button class="btn btn-light" id="themeToggle" title="Alternar tema"><i class="fas fa-moon"></i></button>
+                <a class="btn btn-light" href="<?= url('site') ?>" target="_blank" title="Ver site público"><i class="fas fa-globe"></i></a>
                 <a class="btn btn-light" href="<?= url('consulta') ?>" target="_blank" title="Consulta pública de OS"><i class="fas fa-magnifying-glass"></i></a>
                 <div class="dropdown">
                     <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown">

@@ -52,6 +52,38 @@ foreach ($statusCounts as $s => $q) {
     <?php endforeach; ?>
 </div>
 
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-globe me-2 text-primary"></i>Site Público / Solicitações</span>
+        <a href="<?= url('solicitacoes') ?>" class="btn btn-sm btn-outline-primary">Gerenciar</a>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-file-pen me-2 text-primary"></i>Cadastro e solicitação de serviço</div>
+                    <div class="text-muted small mb-2">Receba e acompanhe pedidos enviados pelo formulário do site.</div>
+                    <a href="<?= url('solicitacoes') ?>" class="small text-decoration-none">Ver solicitações</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-calculator me-2 text-primary"></i>Peça seu orçamento</div>
+                    <div class="text-muted small mb-2">Gerencie os pedidos de orçamento recebidos pela página principal.</div>
+                    <a href="<?= url('solicitacoes') ?>" class="small text-decoration-none">Gerenciar solicitações</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-magnifying-glass me-2 text-primary"></i>Consulte o status da sua OS</div>
+                    <div class="text-muted small mb-2">Acompanhe as consultas e OS abertas pelos clientes no site.</div>
+                    <a href="<?= url('consulta') ?>" target="_blank" class="small text-decoration-none">Abrir consulta pública</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="row g-3 mb-3">
     <div class="col-lg-8">
         <div class="card h-100">

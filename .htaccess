@@ -1,6 +1,7 @@
 # W&D - ERP Assistência Técnica
-RewriteEngine On
+DirectoryIndex index.php index.html
 Options -Indexes
+RewriteEngine On
 
 # Bloqueia acesso direto a arquivos sensíveis
 <FilesMatch "\.(env|sql|md|json|lock|log|ini)$">
@@ -9,6 +10,9 @@ Options -Indexes
 
 # Bloqueia acesso direto às pastas internas
 RewriteRule ^(app|config|database|routes|storage|vendor)(/|$) - [F,L]
+
+# Raiz do projeto -> front controller
+RewriteRule ^$ index.php [L]
 
 # Encaminha requisições inexistentes para o front controller
 RewriteCond %{REQUEST_FILENAME} !-f
